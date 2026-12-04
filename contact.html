@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta name="description" content="Contatti e informazioni — Giuseppe D'Assisi">
+  <title>Portfolio — Contact</title>
+  <link rel="icon" type="image/png" href="Projects/icon.png">
+  <link rel="apple-touch-icon" href="Projects/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    if (localStorage.getItem("portfolio-theme") === "dark") {
+      document.documentElement.classList.add("dark-theme");
+    }
+  </script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- Schermata informativa solo per mobile -->
+  <div class="mobile-under-construction" aria-label="Mobile version under construction">
+    <div class="muc-content">
+      <div class="muc-top-block">
+        <h2 class="muc-title">UNDER<br>CONSTRUCTION<span class="period">.</span></h2>
+      </div>
+      <div class="muc-divider"></div>
+      <div class="muc-bottom-block">
+        <p class="muc-desc">
+          The mobile version of this portfolio is currently under construction. For better visibility and optimal project browsing, desktop use is recommended.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html#top">PORTFOLIO</a>
+    <div class="header-controls" style="grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 20px; font-size: 10px; letter-spacing: 0.06em; white-space: nowrap;">
+      <span class="lang-switch" role="button" tabindex="0" aria-label="Switch language" style="cursor: pointer;"><span class="lang-opt is-active" data-lang="it">IT</span> / <span class="lang-opt" data-lang="en">EN</span></span>
+      <span class="theme-toggle" style="cursor: pointer; text-transform: uppercase;">TEMA: CHIARO</span>
+      <a class="header-contact" href="index.html" data-i18n="nav.backHome">← TORNA ALLA HOME</a>
+    </div>
+  </header>
+
+  <main style="max-width: 800px; margin: 0 auto; padding: 50px 5% 0 5%; text-align: center;">
+    
+    <!-- 1. Foto al centro in alto -->
+    <div style="margin-bottom: 45px;">
+      <img src="Contact page/DG.jpg" alt="Giuseppe D'Assisi" style="width: 100%; max-width: 225px; height: auto; display: block; margin: 0 auto; border: 1px solid var(--ink); background: #e7e5df;">
+    </div>
+
+    <!-- 2. Sotto la foto: "Lavoriamo insieme." / "Let's work together." -->
+    <h1 data-i18n="contact.title" style="font-size: clamp(36px, 6vw, 64px); font-weight: 500; letter-spacing: -0.06em; line-height: 1.05; text-transform: uppercase; margin: 0 0 15px 0;">
+      Lavoriamo insieme<span class="period">.</span>
+    </h1>
+
+    <!-- 3. Descrizione su di me -->
+    <div style="font-size: 15px; line-height: 1.7; color: var(--ink); margin-bottom: 45px; text-align: center;">
+      <p data-i18n="contact.bio1" style="margin: 0 0 16px 0;">
+        Sono Giuseppe D’Assisi, designer con una formazione in Interior Design e Digital and Interaction Design presso il Politecnico di Milano. Attraverso le mie esperienze accademiche e professionali ho esplorato diverse aree della progettazione, dalla grafica e animazione all’exhibition design, fino all’UX/UI design e alla comunicazione visiva.
+      </p>
+      <p data-i18n="contact.bio2" style="margin: 0;">
+        Mi definisco un Multidisciplinary Designer, con un approccio trasversale che mi permette di integrare linguaggi e strumenti diversi, seguendo il progetto dalla ricerca iniziale allo sviluppo del concept, fino alla realizzazione di soluzioni visive e prototipi interattivi. Affronto ogni sfida con curiosità, pensiero critico e attenzione al dettaglio, con l’obiettivo di sviluppare progetti efficaci e capaci di comunicare.
+      </p>
+    </div>
+
+    <!-- Link Curriculum -->
+    <div style="margin-bottom: 60px;">
+      <a href="Contact page/Curriculum_DAssisi.pdf" target="_blank" class="text-link" data-i18n="contact.cv" style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;">
+        ( ↳ SCARICA IL CURRICULUM COMPLETO )
+      </a>
+    </div>
+  </main>
+
+  <!-- 4. Sezione contatti con linea a tutta larghezza -->
+  <footer style="padding: 0; margin-top: 0;">
+    <div style="width: 100%; border-top: 1px solid var(--ink); padding: 10px 5% 25px 5%; text-align: center;">
+      <p data-i18n="contact.heading" style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px;">
+        CONTATTI
+      </p>
+      
+      <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 500; align-items: center;">
+        <div>
+          <a href="mailto:giuseppe.d.000@gmail.com" class="text-link">↳ giuseppe.d.000@gmail.com</a>
+        </div>
+        <div>
+          <a href="https://www.instagram.com/giuseppedsi/" target="_blank" class="text-link">↳ Instagram</a>
+        </div>
+        <div>
+          <a href="https://www.linkedin.com/in/giuseppe-d%E2%80%99assisi-b03209240/" target="_blank" class="text-link">↳ LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

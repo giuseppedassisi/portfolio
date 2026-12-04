@@ -1,0 +1,1624 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --paper: #f5f4f0;
+  --ink: #171717;
+  --muted: #77766f;
+  --rule: #bdbcb5;
+  --accent: #d8ff45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  background-color: var(--paper);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 14px;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Nascosti su desktop */
+.mobile-under-construction,
+.mobile-open-btn {
+  display: none !important;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 50px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 0 5%;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.site-header .header-contact {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.wordmark {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.header-note {
+  text-align: center;
+}
+
+.header-contact {
+  text-align: right;
+}
+
+/* Intro immobile: resta ferma sotto l'header mentre i progetti le scorrono sopra */
+.intro {
+  position: sticky;
+  top: 50px;
+  z-index: 1;
+  padding: 24px 5% 28px;
+  background: var(--paper);
+}
+
+.eyebrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 22px;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(70px, 12.5vw, 170px);
+  font-weight: 500;
+  letter-spacing: -0.070em;
+  line-height: 1;
+}
+
+.period {
+  color: var(--muted);
+}
+
+.intro-bottom {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.intro-bottom p {
+  max-width: 780px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.archive-stamp {
+  padding: 9px 12px;
+  border: 1px solid var(--ink);
+  font-size: 9px;
+  line-height: 1.5;
+  transform: rotate(-4deg);
+}
+
+/* ==========================================
+   SEZIONE PROGETTI (SCORRE SOPRA L'INTRO)
+   ========================================== */
+
+.main-scrollable {
+  position: relative;
+  z-index: 10;
+  background: var(--paper);
+}
+
+.project-index {
+  position: relative;
+  z-index: 10;
+  padding: 0;
+  background: var(--paper);
+}
+
+.index-label {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 14px 5% !important;
+  border-top: 1px solid var(--ink) !important;
+  border-bottom: 1px solid var(--ink) !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  width: 100% !important;
+  background: var(--paper);
+}
+
+.project {
+  position: relative;
+  border-bottom: 1px solid var(--ink);
+  overflow: clip;
+  background: var(--paper);
+}
+
+.project:last-of-type {
+  border-bottom: none !important;
+}
+
+.project summary {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  height: clamp(34px, 4.4vw, 64px);
+  padding: 0 5%;
+  cursor: pointer;
+  list-style: none;
+  overflow: hidden;
+  background-color: var(--paper);
+  transition: height 600ms cubic-bezier(0.05, 0.7, 0.1, 1) 100ms !important;
+}
+
+/* Strato gradiente sincronizzato con l'apertura della cella */
+.project summary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  z-index: 0;
+  transition: opacity 600ms cubic-bezier(0.05, 0.7, 0.1, 1) 100ms !important;
+  pointer-events: none;
+}
+
+.project summary:hover::before,
+.project[open] summary::before {
+  opacity: 1;
+  transition-delay: 0s !important;
+}
+
+.project summary::-webkit-details-marker {
+  display: none;
+}
+
+.project summary:hover,
+.project[open] summary {
+  height: clamp(52px, 7vw, 100px);
+  transition-delay: 0s !important;
+}
+
+.project[open] summary {
+  position: sticky;
+  top: 50px;
+  z-index: 20;
+  border-bottom: 1px solid var(--ink);
+}
+
+.project[open] {
+  min-height: calc(100vh - 50px);
+}
+
+.project-title {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-size: clamp(38px, 5.6vw, 84px);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.88;
+  white-space: nowrap;
+  color: var(--ink);
+  transform: translateY(clamp(5px, 0.7vw, 11px));
+  transition: transform 600ms cubic-bezier(0.05, 0.7, 0.1, 1) 100ms !important;
+}
+
+.project summary:hover .project-title,
+.project[open] summary .project-title {
+  transform: translateY(clamp(8px, 1vw, 16px));
+  transition-delay: 0s !important;
+}
+
+/* COLORI HOVER PROGETTI (sincronizzati tramite ::before) */
+.project.p-1 summary::before { background: linear-gradient(90deg, #ffb8e6 0%, #f595d6 100%); }
+.project.p-2 summary::before { background: linear-gradient(90deg, #e7fcb8 0%, #d4f584 100%); }
+.project.p-3 summary::before { background: linear-gradient(90deg, #c6a6ff 0%, #a478f5 100%); }
+.project.p-4 summary::before { background: linear-gradient(90deg, #b8e2ff 0%, #95ccf5 100%); }
+.project.p-5 summary::before { background: linear-gradient(90deg, #ffdab8 0%, #f5be95 100%); }
+.project.p-6 summary::before { background: linear-gradient(90deg, #faedbc 0%, #f0d88d 100%); }
+.project.p-7 summary::before { background: linear-gradient(90deg, #ffc4b3 0%, #f5ab95 100%); }
+.project.p-savoiazen summary::before { background: linear-gradient(90deg, #c2d6ff 0%, #9cbefb 100%); }
+.project.p-8 summary::before { background: linear-gradient(90deg, #e2f0d8 0%, #d4e2c6 100%); }
+
+.project summary .close-x {
+  position: absolute;
+  right: -100px;
+  opacity: 0;
+  z-index: 2;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1;
+  top: 50%;
+  transform: translateY(-50%);
+  letter-spacing: normal;
+  transition: transform 600ms cubic-bezier(0.05, 0.7, 0.1, 1), 
+              opacity 400ms ease, 
+              right 600ms cubic-bezier(0.05, 0.7, 0.1, 1);
+  pointer-events: none;
+}
+
+.project[open] summary .close-x {
+  right: 5%;
+  opacity: 1;
+  transform: translateY(-50%);
+  transition-delay: 0.1s;
+}
+
+/* CHIPS (ALLINEATE A DESTRA IN ALTO PER TUTTI I PROGETTI) */
+.project .project-chips {
+  position: relative;
+  top: auto;
+  float: right;
+  margin-left: 0;
+  margin-right: 5%;
+  margin-top: 35px;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+  width: fit-content;
+  height: auto;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.project .chip {
+  font-size: clamp(11px, 0.95vw, 13.5px);
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  width: fit-content;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+.project .chip::before {
+  content: "/";
+}
+
+.project[open] .chip {
+  animation: slideInChip 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.project[open] .chip:nth-child(1) { animation-delay: 0.1s; }
+.project[open] .chip:nth-child(2) { animation-delay: 0.2s; }
+.project[open] .chip:nth-child(3) { animation-delay: 0.3s; }
+.project[open] .chip:nth-child(4) { animation-delay: 0.4s; }
+.project[open] .chip:nth-child(5) { animation-delay: 0.5s; }
+.project[open] .chip:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes slideInChip {
+  0% { opacity: 0; transform: translateX(-40px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+.project-content {
+  padding: 35px 5% 45px 5% !important;
+}
+
+/* INTRO PROGETTO ALLINEATA A SINISTRA A BANDIERA */
+.project-intro-center {
+  position: relative;
+  top: auto;
+  z-index: 1;
+  background: transparent;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 0 45px 0;
+  padding: 0;
+  text-align: left;
+}
+
+.project-big-desc {
+  margin: 0 0 24px 0;
+  font-size: clamp(11px, 0.95vw, 13.5px);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-align: left;
+}
+
+.project-info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-bottom: 14px;
+}
+
+.info-label {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.info-value {
+  font-size: clamp(11px, 0.95vw, 13.5px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  color: var(--ink);
+  text-align: left;
+}
+
+.project-gallery {
+  position: relative;
+  z-index: 5;
+  display: flex !important;
+  flex-direction: column;
+  gap: 70px !important;
+  width: 100%;
+  max-width: 100% !important;
+  padding: 0 clamp(105px, 10vw, 150px);
+  margin: 24px auto 0 auto !important;
+}
+
+.gallery-generali .gallery-item:nth-child(1),
+.gallery-generali .gallery-item:nth-child(3) {
+  align-self: flex-start;
+}
+
+.gallery-generali .gallery-item:nth-child(2) {
+  align-self: flex-end;
+}
+
+.gallery-item {
+  display: flex;
+  flex-direction: column;
+  width: clamp(280px, 68%, 760px) !important;
+}
+
+.gallery-grid-2x3 {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 150px;
+  row-gap: 25px;
+  align-items: center;
+}
+
+.gallery-grid-2x3 img:nth-child(odd) {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+}
+
+.gallery-grid-2x3 img:nth-child(even) {
+  width: 100% !important;
+  height: auto !important;
+  transform: scale(1.89);
+  transform-origin: center;
+  display: block;
+}
+
+.project-gallery img,
+.project-gallery video {
+  display: block;
+  width: 100% !important;
+  max-height: 75vh !important;
+  height: auto;
+  object-fit: contain;
+  background: transparent !important;
+}
+
+.project-gallery img {
+  filter: drop-shadow(0 18px 38px rgba(0, 0, 0, 0.12));
+}
+
+.project-gallery video,
+.generali-video-row video {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+}
+
+.image-caption {
+  margin: 10px 0 0 0;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.gallery-generali,
+.gallery-thesis,
+.gallery-roombird {
+  grid-template-columns: 1fr;
+}
+
+.gallery-generali img {
+  max-height: 600px;
+}
+
+footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 25;
+  padding: 0;
+  margin-top: 0;
+  background: var(--paper);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 5%;
+  margin-top: 0;
+  border-top: 1px solid var(--ink);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  background: var(--paper);
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+@media (min-width: 900px) {
+  .intro {
+    padding-top: 28px;
+    padding-bottom: 30px;
+  }
+  .project-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .gallery-generali,
+  .gallery-thesis,
+  .gallery-roombird {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   VIDEO MASCHERA RIDOTTO E CENTRATO (TESI)
+   ========================================== */
+.video-mask {
+  width: 100% !important;
+  max-width: 700px !important;
+  max-height: 450px !important;
+  overflow: hidden;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  background: transparent !important;
+  margin: 0 auto !important;
+}
+
+.video-mask video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transform: scale(1.40);
+  transform-origin: center;
+  display: block !important;
+}
+
+/* ==========================================
+   GRIGLIA 3x3 TESI (A TUTTO SCHERMO)
+   ========================================== */
+.project-gallery.gallery-thesis {
+  padding: 0 !important;
+  max-width: 100% !important;
+}
+
+.gallery-grid-3x3 {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  column-gap: 0px !important;
+  row-gap: 0px !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.gallery-grid-3x3 img {
+  width: 112% !important;
+  margin-left: -6% !important;
+  height: auto !important;
+  max-height: none !important;
+  display: block !important;
+  object-fit: contain !important;
+  padding: 0 !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================
+   DESCRIZIONI LATERALI (PROGETTO 1 - GENERALI)
+   ========================================== */
+.gallery-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px !important;
+  width: 100%;
+}
+
+.gallery-row.row-left {
+  justify-content: flex-start;
+}
+
+.gallery-row.row-left .side-caption {
+  text-align: left;
+}
+
+.gallery-row.row-right {
+  justify-content: flex-end;
+}
+
+.gallery-row.row-right .side-caption {
+  text-align: right;
+}
+
+.gallery-row.row-grid {
+  gap: 164px !important;
+}
+
+.gallery-row.row-grid .side-caption {
+  transform: translateY(0);
+}
+
+.side-caption {
+  margin: 0;
+  max-width: 220px;
+  font-size: clamp(11px, 0.95vw, 13.5px) !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   GENERALI RED STUDIO: RIGA VIDEO AFFIANCATI
+   ========================================== */
+.generali-video-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3vw, 50px);
+  align-items: center;
+  width: 100%;
+  margin-top: 50px;
+}
+
+.generali-video-row .gallery-item {
+  width: 100% !important;
+}
+
+.generali-video-row video {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  filter: drop-shadow(0 18px 38px rgba(0, 0, 0, 0.12));
+}
+
+/* ==========================================
+   PROGETTO 3: ROOMBIRD LAYOUT
+   ========================================== */
+.gallery-roombird {
+  gap: 95px !important;
+}
+
+.rb-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px !important;
+  width: 100%;
+}
+
+.rb-row.rb-row-left {
+  justify-content: flex-start;
+}
+
+.rb-row.rb-row-left .side-caption {
+  text-align: left;
+}
+
+.rb-row.rb-row-right {
+  justify-content: flex-end;
+}
+
+.rb-row.rb-row-right .side-caption {
+  text-align: right;
+}
+
+.rb-screens-group {
+  display: grid;
+  gap: clamp(14px, 1.6vw, 24px);
+  align-items: end;
+}
+
+.rb-screens-group.rb-cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+  width: 78%;
+}
+
+.rb-screens-group.rb-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+  width: 58%;
+}
+
+.rb-screens-group.rb-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+  width: 38.5%;
+}
+
+.rb-block-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 42px;
+  width: 100%;
+}
+
+.rb-hero-trio {
+  display: grid;
+  grid-template-columns: 1fr 1.38fr 1fr;
+  gap: clamp(18px, 2.5vw, 38px);
+  align-items: center;
+  width: 100%;
+}
+
+.rb-caption-center {
+  margin: 18px auto 0 auto;
+  max-width: clamp(580px, 56vw, 760px);
+  font-size: clamp(11px, 0.95vw, 13.5px) !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+  letter-spacing: -0.01em !important;
+  text-align: center;
+  color: var(--ink);
+}
+
+/* Didascalie laterali su 2 righe (righe 3 e 4) */
+.rb-caption-2lines-right {
+  max-width: clamp(380px, 35vw, 480px);
+}
+
+.rb-caption-2lines-left {
+  flex: 1;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 480px;
+}
+
+/* 5° Blocco: Cartolina a tutto desktop */
+.rb-cartolina-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  margin-top: -45px;
+}
+
+.rb-birds-caption {
+  margin: 0 auto;
+  max-width: 580px;
+  font-size: clamp(11px, 0.95vw, 13.5px) !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+  letter-spacing: -0.01em !important;
+  text-align: center;
+  color: var(--ink);
+}
+
+.rb-cartolina-full {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  display: flex;
+  justify-content: center;
+}
+
+.project-gallery .rb-cartolina-full img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  display: block !important;
+  object-fit: contain !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================
+   TITOLO SCORREVOLE IN HOVER (PROGETTO 4)
+   ========================================== */
+.project.p-4 summary {
+  overflow: hidden !important;
+}
+
+.project.p-4 .marquee-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.project.p-4 .marquee-text {
+  animation: none !important;
+}
+
+.project.p-4 summary:hover:not([open] summary) .marquee-container,
+.project.p-4[open] summary .marquee-container {
+  animation: scrollMarquee 18s linear infinite;
+}
+
+@keyframes scrollMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ==========================================
+   LAYOUT PROGETTO: GLI STILI DEL CORPO
+   ========================================== */
+.project-gallery.gallery-corpo {
+  display: flex !important;
+  flex-direction: column;
+  gap: 90px !important;
+  padding: 0 !important;
+  max-width: 100% !important;
+}
+
+.gallery-corpo img {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+.corpo-row-6 {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(12px, 2vw, 32px);
+  align-items: center;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  padding: 0 !important;
+}
+
+.corpo-row-6 img:first-child {
+  justify-self: start;
+  object-position: left center;
+}
+
+.corpo-row-6 img:last-child {
+  justify-self: end;
+  object-position: right center;
+}
+
+.corpo-mosaic {
+  display: flex;
+  flex-direction: column;
+  width: 72%;
+  margin: 0 auto;
+}
+
+.corpo-mod1 {
+  width: 65.8%;
+  align-self: flex-start;
+}
+
+.corpo-mod2-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: clamp(28px, 3.5vw, 55px);
+  width: 100%;
+  margin-top: 0;
+}
+
+.corpo-mod2 {
+  width: 34.2%;
+  flex-shrink: 0;
+}
+
+.corpo-mosaic .corpo-desc-1,
+.corpo-desc-1 {
+  max-width: clamp(290px, 27vw, 380px) !important;
+  text-align: right !important;
+  margin-bottom: 14% !important;
+  float: none !important;
+}
+
+.corpo-mod3 {
+  width: 65.8%;
+  align-self: flex-start;
+  margin-top: -7.5%;
+  z-index: 2;
+}
+
+.corpo-mod4 {
+  width: 42.8%;
+  align-self: flex-end;
+  margin-top: 0;
+}
+
+.corpo-mod5 {
+  width: 33.1%;
+  align-self: flex-start;
+  margin-top: -22%;
+}
+
+.corpo-mostra {
+  width: 44.2%;
+  margin-left: 33.1%;
+  margin-top: 0;
+}
+
+.corpo-final-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 30px;
+  width: 100%;
+  margin-top: 0;
+}
+
+.corpo-final-img {
+  width: 42.8%;
+  flex-shrink: 0;
+}
+
+.header-contact,
+.footer-bottom a,
+.text-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: opacity 0.2s ease;
+}
+
+.header-contact:hover,
+.footer-bottom a:hover,
+.text-link:hover {
+  opacity: 0.6;
+}
+
+.corpo-row-extra {
+  margin-top: 0 !important;
+  justify-content: flex-start !important;
+  position: relative !important;
+}
+
+.corpo-row-extra .corpo-img-right {
+  width: 42.8% !important;
+  margin-left: 42.8% !important;
+}
+
+.corpo-desc-2 {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 85.6% !important;
+  margin-left: 30px !important;
+  width: 230px !important;
+  max-width: 230px !important;
+  text-align: left !important;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   LAYOUT PROGETTO: CASE MILANESISSIME
+   ========================================== */
+.project-gallery.gallery-case {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0px !important;
+  padding: 0 2.5% !important;
+  max-width: 100% !important;
+  margin-top: -190px !important;
+}
+
+.gallery-case img {
+  display: block !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+.case-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 0 !important;
+}
+
+.case-row-top .gallery-item:nth-child(1) {
+  width: 40% !important;
+  flex-shrink: 0;
+}
+
+.case-row-top .gallery-item:nth-child(1) img {
+  width: 128% !important;
+  margin-left: -14% !important;
+  transform: none !important;
+}
+
+.case-row-top .gallery-item:nth-child(2) {
+  width: 51% !important;
+  flex-shrink: 0;
+}
+
+.case-row-top .gallery-item:nth-child(2) img {
+  width: 186% !important;
+  margin-left: -43% !important;
+  transform: none !important;
+}
+
+.case-row-bottom {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: clamp(30px, 4vw, 60px);
+  width: 100%;
+  margin-top: -85px !important;
+}
+
+.case-win-img {
+  width: 54% !important;
+  margin-left: 10% !important;
+  flex-shrink: 0;
+}
+
+.case-win-img img {
+  width: 100% !important;
+}
+
+.case-desc {
+  max-width: 240px !important;
+  text-align: left !important;
+  margin-left: 20px !important;
+  flex-shrink: 0;
+}
+
+.case-row-final {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch !important;
+  width: 100%;
+  margin-top: clamp(60px, 8vw, 110px) !important;
+}
+
+.case-row-final .gallery-item:nth-child(1) {
+  width: 63% !important;
+  flex-shrink: 0;
+  display: flex !important;
+}
+
+.case-row-final .gallery-item:nth-child(2) {
+  width: 34% !important;
+  flex-shrink: 0;
+  display: flex !important;
+}
+
+.case-row-final img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* ==========================================
+   PROGETTO 2: GENERALI CONVERSATIONAL
+   ========================================== */
+.project-gallery.gallery-conversational {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 95px !important;
+  width: 74% !important;
+  max-width: 960px !important;
+  padding: 0 !important;
+  margin: 40px auto 0 auto !important;
+}
+
+.gallery-conversational img,
+.gallery-conversational video {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+.conv-row-single {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.conv-row-single .conv-screen {
+  width: calc((100% - (3 * clamp(16px, 2.2vw, 30px))) / 4);
+}
+
+.conv-row-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 2.2vw, 30px);
+  align-items: start;
+  width: 100%;
+}
+
+.conv-screen {
+  width: 100%;
+}
+
+/* ==========================================
+   PROGETTO 4: TESI (LAYOUT TELEFONI & FOTO)
+   ========================================== */
+.thesis-phones-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(30px, 4vw, 60px);
+  width: 100%;
+  padding: 0 5% !important;
+  margin-top: 110px !important;
+  margin-bottom: 110px !important;
+}
+
+.thesis-phones-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(10px, 1.4vw, 20px);
+  width: 75%;
+  align-items: center;
+}
+
+.thesis-phones-row .gallery-item {
+  width: 100% !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.thesis-phones-row .gallery-item img {
+  width: 100% !important;
+  height: auto !important;
+  transform: scale(5);
+  transform-origin: center;
+  filter: none !important;
+  box-shadow: none !important;
+  display: block;
+}
+
+.thesis-cell-desc {
+  max-width: 250px !important;
+  width: 22%;
+  flex-shrink: 0;
+  text-align: left;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.thesis-trio-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1.88fr !important;
+  gap: clamp(14px, 1.8vw, 28px) !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  padding: 0 5% !important;
+  margin: 0 auto !important;
+}
+
+.thesis-trio-row .gallery-item {
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+}
+
+.thesis-trio-row .gallery-item img {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  display: block !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+.thesis-footer-desc {
+  max-width: 780px !important;
+  width: 100%;
+  margin: 60px auto 0 auto !important;
+  padding: 0 5% !important;
+  text-align: center !important;
+}
+
+.thesis-footer-desc .project-big-desc {
+  margin: 0 auto;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ==========================================
+   PROGETTO 7: IL GIARDINO DEI TAROCCHI
+   ========================================== */
+.project-gallery.gallery-tarocchi {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-top: -200px !important;
+  margin-bottom: 80px !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  pointer-events: none;
+}
+
+.tarocchi-interactive-container {
+  position: relative;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.project-gallery.gallery-tarocchi .tarocchi-base-img {
+  width: 73% !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  display: block !important;
+  filter: none !important;
+  box-shadow: none !important;
+  transition: opacity 0.4s ease !important;
+}
+
+.tarocchi-hotspot {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background-color: #ff00ff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 10;
+  transition: opacity 0.3s ease;
+}
+
+.project.p-7[open] .tarocchi-hotspot {
+  animation: pulseMagenta 2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hotspot-1 { top: 55%; left: 27.1%; }
+.hotspot-2 { top: 60%; left: 50%; }
+.hotspot-3 { top: 70%; left: 55%; }
+.hotspot-4 { top: 60%; left: 67%; }
+.hotspot-5 { top: 42%; left: 37.5%; }
+
+@keyframes pulseMagenta {
+  0% {
+    transform: translate(-50%, -50%) scale(0.85);
+    box-shadow: 0 0 0 0 rgba(255, 0, 255, 0.6);
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 0 0 14px rgba(255, 0, 255, 0);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.85);
+    box-shadow: 0 0 0 0 rgba(255, 0, 255, 0);
+  }
+}
+
+.project-gallery.gallery-tarocchi .tarocchi-hover-img {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 48% !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.4s ease, transform 0.4s ease !important;
+  transform: translate(-50%, calc(-50% + 15px)) !important;
+  z-index: 20;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Dimensione maggiore per gisiepi.gif e ignote.gif */
+.project-gallery.gallery-tarocchi .tarocchi-hover-img.hover-2,
+.project-gallery.gallery-tarocchi .tarocchi-hover-img.hover-4,
+.project-gallery.gallery-tarocchi .tarocchi-hover-img[src*="gisiepi"],
+.project-gallery.gallery-tarocchi .tarocchi-hover-img[src*="ignote"] {
+  width: 64% !important;
+}
+
+.tarocchi-interactive-container:has(.tarocchi-hotspot:hover) .tarocchi-base-img {
+  opacity: 0.35 !important;
+}
+
+.hotspot-1:hover ~ .hover-1,
+.hotspot-2:hover ~ .hover-2,
+.hotspot-3:hover ~ .hover-3,
+.hotspot-4:hover ~ .hover-4,
+.hotspot-5:hover ~ .hover-5 {
+  opacity: 1 !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+.tarocchi-hotspot:hover {
+  opacity: 0;
+}
+
+.tarocchi-row-full {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-top: -300px !important;
+  margin-bottom: -45px !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  display: block;
+}
+
+.tarocchi-row-full img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  display: block !important;
+  object-fit: contain !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+.tarocchi-row-full.blocco-1-margin {
+  margin-top: 5px !important;
+}
+
+/* ==========================================
+   CURSORE PERSONALIZZATO IN DIFFERENZA
+   ========================================== */
+@media (hover: hover) and (pointer: fine) {
+  *, *::before, *::after {
+    cursor: none !important;
+  }
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  pointer-events: none !important;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+  will-change: transform;
+}
+
+.custom-cursor.cursor-hover {
+  width: 34px;
+  height: 34px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* ==========================================
+   DARK MODE & CIRCULAR VIEW TRANSITION
+   ========================================== */
+html.dark-theme,
+body.dark-theme {
+  --paper: #141414;
+  --ink: #f5f4f0;
+  --muted: #999890;
+  --rule: #33322e;
+}
+
+html.dark-theme .project summary:hover .project-title,
+html.dark-theme .project[open] summary .project-title,
+html.dark-theme .project[open] summary .close-x,
+body.dark-theme .project summary:hover .project-title,
+body.dark-theme .project[open] summary .project-title,
+body.dark-theme .project[open] summary .close-x {
+  color: #171717;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+.theme-transition-portal {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  clip-path: circle(0px at 0px 0px);
+  background-color: #ffffff;
+  mix-blend-mode: difference;
+  will-change: clip-path;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* ==========================================
+   TOGGLE LINGUA IT / EN
+   ========================================== */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  user-select: none;
+}
+
+.lang-switch .lang-opt {
+  font-weight: 400;
+  opacity: 0.45;
+  transition: opacity 0.2s ease;
+}
+
+.lang-switch .lang-opt.is-active {
+  font-weight: 700;
+  opacity: 1;
+}
+
+.lang-switch .lang-opt:hover {
+  opacity: 1;
+}
+
+/* ==========================================
+   SCHERMATA MOBILE UNDER CONSTRUCTION (<= 900PX)
+   ========================================== */
+@media (max-width: 900px) {
+  html,
+  body {
+    height: 100dvh !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+  }
+
+  /* Nasconde tutto tranne il messaggio under construction */
+  .site-header,
+  main,
+  footer,
+  .custom-cursor,
+  .theme-transition-portal,
+  .mobile-open-btn {
+    display: none !important;
+  }
+
+  /* Schermata informativa minimale centrata */
+  .mobile-under-construction {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100dvh;
+    padding-bottom: 4dvh;
+    background: var(--paper);
+    color: var(--ink);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .muc-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .muc-top-block {
+    width: 100%;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .muc-title {
+    margin: 0;
+    font-size: clamp(36px, 11vw, 68px);
+    font-weight: 500;
+    letter-spacing: -0.06em;
+    line-height: 0.95;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--ink);
+  }
+
+  /* Linea a tutta larghezza con animazione da sinistra verso destra */
+  .muc-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--ink);
+    margin: 16px 0 22px 0;
+    transform-origin: left center;
+    transform: scaleX(1);
+    animation: drawLineLeftToRight 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+
+  @keyframes drawLineLeftToRight {
+    0% {
+      transform: scaleX(0);
+    }
+    100% {
+      transform: scaleX(1);
+    }
+  }
+
+  .muc-bottom-block {
+    width: 100%;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .muc-desc {
+    margin: 0;
+    max-width: 340px;
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    text-align: center;
+    color: var(--ink);
+  }
+}
+/* ==========================================
+   BLOCCO NDA & BLUR PROGETTI RISERVATI
+   ========================================== */
+.nda-lock-zone {
+  position: relative;
+  width: 100%;
+}
+
+html.nda-locked .nda-lock-zone .project-gallery {
+  filter: blur(22px);
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nda-overlay {
+  display: none;
+}
+
+html.nda-locked .nda-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(60px, 9vh, 120px) 5% 40px;
+}
+
+.nda-box {
+  position: sticky;
+  top: 32vh;
+  max-width: 420px;
+  padding: 24px 28px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.nda-tag {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nda-text {
+  margin: 0 0 4px 0;
+  font-size: clamp(12px, 0.95vw, 13.5px);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.nda-link {
+  font-size: clamp(12px, 0.95vw, 13.5px);
+  font-weight: 500;
+}

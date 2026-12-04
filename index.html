@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta name="description" content="Portfolio di graphic design, branding e UX/UI.">
+  <title>Giuseppe D'Assisi — Portfolio</title>
+  <link rel="icon" type="image/png" href="Projects/icon.png">
+  <link rel="apple-touch-icon" href="Projects/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    if (localStorage.getItem("portfolio-theme") === "dark") {
+      document.documentElement.classList.add("dark-theme");
+    }
+  </script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- Schermata informativa solo per mobile -->
+  <div class="mobile-under-construction" aria-label="Mobile version under construction">
+    <div class="muc-content">
+      <div class="muc-top-block">
+        <h2 class="muc-title">UNDER<br>CONSTRUCTION<span class="period">.</span></h2>
+      </div>
+      <div class="muc-divider"></div>
+      <div class="muc-bottom-block">
+        <p class="muc-desc">
+          The mobile version of this portfolio is currently under construction. For better visibility and optimal project browsing, desktop use is recommended.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top">PORTFOLIO</a>
+    <div class="header-controls" style="grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 20px; font-size: 10px; letter-spacing: 0.06em;">
+      <span class="lang-switch" role="button" tabindex="0" aria-label="Switch language" style="cursor: pointer;"><span class="lang-opt is-active" data-lang="it">IT</span> / <span class="lang-opt" data-lang="en">EN</span></span>
+      <span class="theme-toggle" style="cursor: pointer; text-transform: uppercase;">TEMA: CHIARO</span>
+      <a href="contact.html" data-i18n="nav.contact" style="text-decoration: underline; text-underline-offset: 3px;">CONTATTI ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <p class="eyebrow" data-i18n="intro.eyebrow">PROGETTI SELEZIONATI</p>
+
+      <h1>Giuseppe<br>D'Assisi<span class="period">.</span></h1>
+
+      <div class="intro-bottom">
+        <p data-i18n="intro.bio">I progetti qui raccolti fanno parte della mia esperienza accademica e lavorativa e vogliono<br>rappresentare la mia evoluzione, i miei interessi e la trasversalità progettuale che mi contraddistingue.</p>
+      </div>
+    </section>
+
+    <section class="project-index" id="work" aria-label="Indice dei progetti">
+      <div class="index-label">
+        <span data-i18n="index.projects">Progetti</span>
+        <span data-i18n="index.expandHint">CLICCA SU OGNI SEZIONE PER ESPANDERLA</span>
+      </div>
+
+      <!-- PROGETTO 1: Generali Red Studio -->
+      <details class="project p-1">
+        <summary>
+          <span class="project-title">Generali Red Studio</span>
+          <span class="close-x">×</span>
+        </summary>
+
+        <div class="project-chips">
+          <span class="chip">VISUAL DESIGN</span>
+          <span class="chip">UX/UI</span>
+          <span class="chip">DESIGN SYSTEM</span>
+          <span class="chip">CONCEPT</span>
+        </div>
+
+        <div class="project-content">
+          <div class="project-intro-center">
+            <p class="project-big-desc" data-i18n="p1.desc">
+            Red Studio è più di un semplice design system, è un hub progettato per raccogliere e organizzare tutti gli elementi che definiscono l’identità del brand Generali. Dalle foundations, come loghi, colori e tipografia, ai materiali di comunicazione, alle linee guida di governance e alle risorse per i prodotti digitali e fisici, la piattaforma offre un punto di riferimento condiviso e accessibile. Organizzato in tre aree, Brand Foundations, Communication Assets e Digital Products, il progetto mira a garantire coerenza visiva e uniformità nell’applicazione del brand in tutte le country in cui Generali è presente. Realizzato con zeroheight, il sito riprende il linguaggio visivo di Generali, arricchendolo con un elemento distintivo: una griglia che funge da filo conduttore, creando continuità tra le diverse sezioni e rafforzando la coerenza dell’intera esperienza.
+            </p>
+            <div class="project-info-item">
+              <span class="info-label" data-i18n="meta.client">Cliente</span>
+              <span class="info-value">Generali / Accenture</span>
+            </div>
+            <div class="project-info-item">
+              <span class="info-label" data-i18n="meta.year">Anno</span>
+              <span class="info-value">2026/27</span>
+            </div>
+          </div>
+
+          <div class="project-gallery gallery-generali">
+            <!-- 1. GIF a sinistra + descrizione in basso a destra (bandiera sx) -->
+            <div class="gallery-row row-left">
+              <div class="gallery-item">
+                <img src="Projects/Generali-Accenture/homepage&subhero/v2.2-animated.gif" alt="Homepage e Subhero Generali" loading="lazy" decoding="async">
+              </div>
+              <p class="side-caption" data-i18n="p1.cap1">
+                Hero banner per la homepage Generali, progettata per presentare attraverso una composizione modulare i diversi elementi del brand e introdurre il concetto di Design System.
+              </p>
+            </div>
+
+            <!-- 2. Descrizione in basso a sinistra (bandiera dx) + Video MP4 a destra -->
+            <div class="gallery-row row-right">
+              <p class="side-caption" data-i18n="p1.cap2">
+                Video motion graphic dedicato a Red Studio, pensato per presentarne in modo dinamico identità, struttura e funzionalità. Il racconto accompagna alla scoperta dei suoi elementi, del ruolo dell’intelligenza artificiale e delle persone a cui si rivolge.
+              </p>
+              <div class="gallery-item">
+                <video loop muted playsinline preload="metadata">
+                  <source src="Projects/Generali-Accenture/Video_generali_red_studio.mp4" type="video/mp4">
+                  Il tuo browser non supporta il video.
+                </video>
+              </div>
+            </div>
+
+            <!-- 3. Griglia 2x3 a sinistra + descrizione in basso a destra (bandiera sx) -->
+            <div class="gallery-row row-left row-grid">
+              <div class="gallery-item gallery-grid-2x3">
+                <img src="Projects/Generali-Accenture/homepage&subhero/Brand-Foundations-1.png" alt="Brand Foundations 1" loading="lazy" decoding="async">
+                <img src="Projects/Generali-Accenture/homepage&subhero/Brand-Foundations.png" alt="Brand Foundations" loading="lazy" decoding="async">
+                
+                <img src="Projects/Generali-Accenture/homepage&subhero/Communication-Asset.png" alt="Communication Asset 1" loading="lazy" decoding="async">
+                <img src="Projects/Generali-Accenture/homepage&subhero/Communication-Assets.png" alt="Communication Assets" loading="lazy" decoding="async">
+                
+                <img src="Projects/Generali-Accenture/homepage&subhero/Digital-Product-1.png" alt="Digital Product 1" loading="lazy" decoding="async">
+                <img src="Projects/Generali-Accenture/homepage&subhero/Digital-Product.png" alt="Digital Product" loading="lazy" decoding="async">
+              </div>
+              <p class="side-caption" data-i18n="p1.cap3">
+                Hero banner progettate per introdurre le sezioni Brand Foundations, Communication Assets e Digital Products. Riprendendo il linguaggio visivo della homepage, ciascuna composizione valorizza gli elementi del brand e anticipa i contenuti della rispettiva sezione.
+              </p>
+            </div>
+
+            <!-- 4. Due video affiancati in loop (tooltip-port.mp4 e tag-port.mp4) -->
+            <div class="generali-video-row">
+              <div class="gallery-item">
+                <video loop muted playsinline preload="metadata">
+                  <source src="Projects/Generali-Accenture/tooltip-port.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="gallery-item">
+                <video loop muted playsinline preload="metadata">
+                  <source src="Projects/Generali-Accenture/tag-port.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- PROGETTO 2: Generali conversational -->
+      <details class="project p-2">
+        <summary>
+          <span class="project-title">Generali conversational</span>
+          <span class="close-x">×</span>
+        </summary>
+
+        <div class="project-chips">
+          <span class="chip">UX/UI</span>
+          <span class="chip">CONVERSATIONAL DESIGN</span>
+          <span class="chip">AI ASSISTANT</span>
+          <span class="chip">ACCESSIBILITY</span>
+          <span class="chip">BRAND IDENTITY</span>
+        </div>
+
+        <div class="project-content">
+          <div class="project-intro-center">
+            <p class="project-big-desc" data-i18n="p2.desc">
+              Generali Conversational è un progetto di UX/UI design che esplora nuove modalità di interazione con un assistente virtuale attraverso flussi di conversazione simulati, pensati per supportare l’utente in diverse esigenze assicurative.
+Il design combina un linguaggio visivo contemporaneo, caratterizzato da gradienti e dal trend del liquid glass, con l’identità visiva di Generali. I componenti esistenti della design library sono stati reinterpretati e adattati, mantenendo coerenza con il brand attraverso l’utilizzo della palette cromatica, delle icone e delle illustrazioni ufficiali.
+Particolare attenzione è stata dedicata all’accessibilità, considerando dimensioni e leggibilità dei testi, contrasto cromatico e chiarezza degli elementi dell’interfaccia, per garantire un’esperienza intuitiva e inclusiva.
+            </p>
+            <div class="project-info-item">
+              <span class="info-label" data-i18n="meta.client">Cliente</span>
+              <span class="info-value">Generali / Accenture</span>
+            </div>
+            <div class="project-info-item">
+              <span class="info-label" data-i18n="meta.year">Anno</span>
+              <span class="info-value">2026/27</span>
+            </div>
+          </div>
+
+          <div class="project-gallery gallery-conversational">
+            <!-- 1. Schermata singola centrata in alto (home-ani.mp4) -->
+            <div class="conv-row-single">
+              <div class="conv-screen">
+                <video loop muted playsinline preload="metadata">
+                  <source src="Projects/Generali-Accenture/conversational/home-ani.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+
+            <!-- 2. Prima fila da 4 schermate allineate in alto -->
+            <div class="conv-row-4">
+              <div class="conv-screen">
+                <video loop muted playsinline preload="metadata">
+                  <source src="Projects/Generali-Accenture/conversational/think.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="conv-screen">
+                <img src="Projects/Generali-Accenture/conversational/4.png" alt="Conversational step 4" loading="lazy" decoding="async">
+              </div>
+              <div class="conv-screen">
+                <img src="Projects/Generali-Accenture/conversational/notnow.png" alt="Conversational not now" loading="lazy" decoding="async">
+              </div>
+              <div class="conv-screen">
+                <img src="Projects/Generali-Accenture/conversational/5.png" alt="Conversational step 5" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <!-- 3. Seconda fila da 4 schermate allineate in alto -->
+            <div class="conv-row-4">
+              <div class="conv-screen">
+                <img src="Projects/Generali-Accenture/conversational/6.png" alt="Conversational step 6" loading="lazy" decoding="async">
+              </div>
+              <div class="conv-screen">
+                <img src="Projects/Generali-Accenture/conversational/7.png" alt="Conversational step 7" loading="lazy" decoding="async">
+              </div>
+              <div class="conv-screen">
+                <img src="Projects/Generali-Accenture/conversational/8.png" alt="Conversational step 8" loading="lazy" decoding="async">
+              </div>
+              <div class="conv-screen">
+                <img src="Projects/Generali-Accenture/conversational/end.png" alt="Conversational end" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+            <!-- PROGETTO 3: Roombird -->
+      <details class="project p-3">
+        <summary>
+          <span class="project-title">Roombird</span>
+          <span class="close-x">×</span>
+        </summary>
+
+        <div class="project-chips">
+          <span class="chip">UX/UI</span>
+          <span class="chip">DIGITAL ETHNOGRAGPHY</span>
+          <span class="chip">AI</span>
+          <span class="chip">GRAPHIC DESIGN</span>
+          <span class="chip">BRANDING</span>
+        </div>
+
+        <div class="project-content">
+          <div class="project-intro-center">
+            <p class="project-big-desc" data-i18n="p3.desc">
+              RoomBird è un’app che semplifica la ricerca di stanze in affitto e coinquilini a Milano, trasformandola in un’esperienza ispirata alle dinamiche delle app di dating. Attraverso un sistema di matching basato su intelligenza artificiale, mette in relazione persone con abitudini, preferenze e stili di vita compatibili. La piattaforma integra due modalità di ricerca, dedicate a chi cerca un coinquilino e a chi cerca una stanza, affiancate da strumenti per la gestione degli annunci, dei profili e delle comunicazioni con i proprietari.
+            </p>
+            <div class="project-info-item">
+              <span class="info-label" data-i18n="meta.client">Cliente</span>
+              <span class="info-value" data-i18n="client.university">Progetto universitario</span>
+            </div>
+            <div class="project-info-item">
+              <span class="info-label" data-i18n="meta.year">Anno</span>
+              <span class="info-value">2023/24</span>
+            </div>
+          </div>
+
+          <div class="project-gallery gallery-roombird">
+            <!-- 1. RIGA ONBOARDING: 4 schermate a sinistra + testo in basso a destra -->
+            <div class="rb-row rb-row-left">
+              <div class="rb-screens-group rb-cols-4">
+                <img src="Projects/Roombird/start1.png" alt="Roombird Onboarding 1" loading="lazy" decoding="async">
+                <img src="Projects/Roombird/start2.png" alt="Roombird Onboarding 2" loading="lazy" decoding="async">
+                <img src="Projects/Roombird/start3.png" alt="Roombird Onboarding 3" loading="lazy" decoding="async">
+                <img src="Projects/Roombird/start4.png" alt="Roombird Onboarding 4" loading="lazy" decoding="async">
+              </div>
+              <p class="side-caption" data-i18n="p3.cap1">
+                Walkthrough interattivo progettato per introdurre le principali funzionalità dell’app e guidare l’utente nella navigazione. Il percorso anticipa gli strumenti disponibili, prima di accedere alla fase successiva di registrazione e personalizzazione del profilo.
+              </p>
+            </div>
+
+            <!-- 2. BLOCCO CENTRALE: Video + Swipe + Match e descrizione centrata sotto -->
+            <div class="rb-block-center">
+              <div class="rb-hero-trio">
+                <div class="rb-trio-side">
+                  <video loop muted playsinline preload="metadata">
+                    <source src="Projects/Roombird/video.mp4" type="video/mp4">
+                    Il tuo browser non supporta il video.
+                  </video>
+                </div>
+                <div class="rb-trio-center">
+                  <img src="Projects/Roombird/swipe.png" alt="Roombird Swipe" loading="lazy" decoding="async">
+                </div>
+                <div class="rb-trio-side">
+                  <img src="Projects/Roombird/match.png" alt="Roombird It's a Match" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <p class="rb-caption-center" data-i18n="p3.cap2">
+                Sistema di matching che combina interazione swipe e criteri di compatibilità per mettere in relazione persone con abitudini e stili di vita affini, facilitando il primo contatto in chat.
+              </p>
+            </div>
+
+            <!-- 3. RIGA DOPPIA MODALITÀ: Testo in basso a sinistra (bandiera dx) + 2 schermate a destra -->
+            <div class="rb-row rb-row-right">
+              <p class="side-caption rb-caption-2lines-right" data-i18n="p3.cap3">
+                Interfaccia a doppia modalità che permette di alternare la ricerca di coinquilini compatibili all’esplorazione delle stanze disponibili, adattando la navigazione alle diverse esigenze dell’utente.
+              </p>
+              <div class="rb-screens-group rb-cols-2">
+                <img src="Projects/Roombird/home.png" alt="Roombird Home Roommate" loading="lazy" decoding="async">
+                <img src="Projects/Roombird/room.png" alt="Roombird Home Room" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <!-- 4. RIGA NAVIGAZIONE: 3 schermate a sinistra + testo in basso a destra -->
+            <div class="rb-row rb-row-left">
+              <div class="rb-screens-group rb-cols-3">
+                <img src="Projects/Roombird/listing.png" alt="Roombird Listing" loading="lazy" decoding="async">
+                <img src="Projects/Roombird/messages.png" alt="Roombird Messages" loading="lazy" decoding="async">
+                <img src="Projects/Roombird/profile.png" alt="Roombird Profile" loading="lazy" decoding="async">
+              </div>
+              <p class="side-caption rb-caption-2lines-left" data-i18n="p3.cap4">
+               Sezione dedicata alla gestione dei profili e degli annunci, con strumenti per salvare le proposte di interesse e comunicare direttamente con i proprietari attraverso chat individuali e di gruppo.
+              </p>
+            </div>
+
+            <!-- 5. SEZIONE CARTOLINA A TUTTO DESKTOP -->
+            <div class="rb-cartolina-section">
+              <div class="rb-cartolina-full">
+                <img src="Projects/Roombird/cartolina.png" alt="Roombird Cartolina" loading="lazy" decoding="async">
+              </div>
+              <p class="rb-birds-caption" data-i18n="p3.cap5">
+                Identità visiva sviluppata attorno al concept “Find your nest”. Diverse specie di uccelli, ognuna associata a differenti abitudini e personalità, rappresentano gli utenti della community. La metafora trasforma la ricerca di una stanza e di nuovi coinquilini nella ricerca del proprio nido, dando coerenza al linguaggio visivo e al concept del brand.
+              </p>
+        </div>
+      </details>
+
+      <!-- PROGETTO 4: Tesi -->
+      <details class="project p-4">
+        <summary>
+          <div class="marquee-container">
+            <span class="project-title marquee-text">Fashion, memory and digital: archives and cultural heritage valorization at the Gianfranco Ferré Research Center&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+            <span class="project-title marquee-text" aria-hidden="true">Fashion, memory and digital: archives and cultural heritage valorization at the Gianfranco Ferré Research Center&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+          </div>
+          <span class="close-x">×</span>
+        </summary>
+
+        <div class="project-chips">
+          <span class="chip">ARCHIVE</span>
+          <span class="chip">UX/UI</span>
+          <span class="chip">RESEARCH</span>
+          <span class="chip">EDITORIAL</span>
+        </div>
+
+        <div class="project-content">
+          <div class="project-intro-center">
+            <p class="project-big-desc" data-i18n="p4.desc">
+              La tesi esplora l’evoluzione degli archivi di moda nel XXI secolo e il loro ruolo nella valorizzazione del patrimonio culturale nell’era digitale. Dopo un’analisi interdisciplinare delle pratiche museali e delle tecnologie partecipative, il lavoro propone lo sviluppo di un servizio digitale per il Centro di Ricerca Gianfranco Ferré, concepito per valorizzare la collezione privata dello stilista. L’app e il sito offrono un’esperienza di consultazione narrativa e personalizzata, capace di generare connessioni inedite tra oggetti, storie e ispirazioni, trasformando l’archivio da spazio statico a piattaforma interattiva e inclusiva.
+            </p>
+            <div class="project-info-item">
+              <span class="info-label" data-i18n="meta.client">Cliente</span>
+              <span class="info-value" data-i18n="client.thesis">Progetto di Tesi</span>
+            </div>
+            <div class="project-info-item">
+              <span class="info-label" data-i18n="meta.year">Anno</span>
+              <span class="info-value">2025</span>
+            </div>
+          </div>
+
+          <div class="project-gallery gallery-thesis">
+            <!-- 1. Video con maschera -->
+            <div class="video-mask">
+              <video loop muted playsinline preload="metadata">
+                <source src="Projects/Tesi/tesi.mp4" type="video/mp4">
+              </video>
+            </div>
+
+            <!-- 2. Griglia 3x3 a tutto schermo -->
+            <div class="gallery-grid-3x3">
+              <img src="Projects/Tesi/1.jpg" alt="Tesi 1" loading="lazy" decoding="async">
+              <img src="Projects/Tesi/2.jpg" alt="Tesi 2" loading="lazy" decoding="async">
+              <img src="Projects/Tesi/3.jpg" alt="Tesi 3" loading="lazy" decoding="async">
+              <img src="Projects/Tesi/4.jpg" alt="Tesi 4" loading="lazy" decoding="async">
+              <img src="Projects/Tesi/5.jpg" alt="Tesi 5" loading="lazy" decoding="async">
+              <img src="Projects/Tesi/6.jpg" alt="Tesi 6" loading="lazy" decoding="async">
+              <img src="Projects/Tesi/7.jpg" alt="Tesi 7" loading="lazy" decoding="async">
+              <img src="Projects/Tesi/8.jpg" alt="Tesi 8" loading="lazy" decoding="async">
+              <img src="Projects/Tesi/9.jpg" alt="Tesi 9" loading="lazy" decoding="async">
+            </div>
+
+            <!-- 3. Nuova sezione: 5 telefoni affiancati + box descrizione a destra -->
+            <div class="thesis-phones-section">
+              <div class="thesis-phones-row">
+                <div class="gallery-item"><img src="Projects/Tesi/cell1.png" alt="Cell 1" loading="lazy" decoding="async"></div>
+                <div class="gallery-item"><img src="Projects/Tesi/cell2.png" alt="Cell 2" loading="lazy" decoding="async"></div>
+                <div class="gallery-item"><img src="Projects/Tesi/cell3.png" alt="Cell 3" loading="lazy" decoding="async"></div>
+                <div class="gallery-item"><img src="Projects/Tesi/cell4.png" alt="Cell 4" loading="lazy" decoding="async"></div>
+                <div class="gallery-item"><img src="Projects/Tesi/cell5.png" alt="Cell 5" loading="lazy" decoding="async"></div>
+              </div>
+              <p class="side-caption thesis-cell-desc" data-i18n="p4.cap1">
+                Esplorazione dei flussi dell'applicazione mobile: navigazione tra le collezioni, consultazione delle schede e dei dettagli editoriali del Centro di Ricerca.
+              </p>
+            </div>
+
+            <!-- 4. Nuova sezione: 3 immagini affiancate (test1.jpg, test2.jpg, render.jpg) -->
+            <div class="thesis-trio-row">
+              <div class="gallery-item"><img src="Projects/Tesi/test1.jpg" alt="Test 1" loading="lazy" decoding="async"></div>
+              <div class="gallery-item"><img src="Projects/Tesi/test2.jpg" alt="Test 2" loading="lazy" decoding="async"></div>
+              <div class="gallery-item"><img src="Projects/Tesi/render.jpg" alt="Render" loading="lazy" decoding="async"></div>
+            </div>
+
+            <!-- 5. Testo descrittivo finale centrato -->
+            <div class="thesis-footer-desc">
+              <p class="project-big-desc" data-i18n="p4.cap2">
+                Il progetto sviluppato per il Centro di Ricerca
+Gianfranco Ferré prevede l’introduzione di
+un sistema di tag RFID applicato agli oggetti
+della collezione privata dello stilista, con
+l’obiettivo di rendere il patrimonio archivistico
+più accessibile e interattivo. Avvicinando un
+dispositivo ai manufatti, i visitatori possono
+accedere a contenuti digitali, curiosità e
+approfondimenti che rivelano le connessioni
+tra gli oggetti, le ispirazioni estetiche di Ferré
+e il suo linguaggio progettuale. Il sistema
+consente di costruire percorsi narrativi
+personalizzati e di generare connessioni
+tra arte, viaggio e moda, trasformando la
+consultazione dell’archivio in un’esperienza
+coinvolgente e dinamica.
+              </p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- PROGETTO 5: Case Milanesissime -->
+      <details class="project p-5">
+        <summary>
+          <span class="project-title">Case Milanesissime</span>
+          <span class="close-x">×</span>
+        </summary>
+
+        <div class="project-chips">
+          <span class="chip">ARCHITECTURAL DESIGN</span>
+          <span class="chip">HUMOR</span>
+          <span class="chip">CONCEPT DESIGN</span>
+          <span class="chip">CONTEST</span>
+          <span class="chip">EDITORIAL DESIGN</span>
+        </div>
+
+        <div class="project-content">
+          <div class="project-intro-center">
+            <p class="project-big-desc" data-i18n="p5.desc">
+              “Disegna la tua Casa Milanesissima“ è una iniziativa ispirata al libro iconico e satirico “Case Milanesissime - Piante dell’abitare del XXI secolo”, un compendio di piante surreali di appartamenti immaginari offerti in affito o in vendita a Milano, inserito nell’ADI Design Index 2022. Per il FuoriSalone 2023 Alvar Aaltissimo, insieme a Corraini Edizioni e lo studio di prototipazione Miocugino, ha organizzato al BASE Milano una esposizione di piante architettoniche disegnate dai partecipanti alla Open Call, mettendo in palio premi e menzioni.
+Il mio progetto, “Casa molto carina“, ispirata alla canzone dello zecchino d’oro, ha ricevuto una menzione speciale da Corraini Edizioni.
+            </p>
+            <div class="project-info-item">
+              <span class="info-label" data-i18n="meta.client">Cliente</span>
+              <span class="info-value">Corraini Edizioni / Alvar Aaltissimo</span>
+            </div>
+            <div class="project-info-item">
+              <span class="info-label" data-i18n="meta.year">Anno</span>
+              <span class="info-value">2023</span>
+            </div>
+          </div>
+
+          <div class="project-gallery gallery-case">
+            <!-- 1. PRIMA RIGA: 2 immagini affiancate (close.png e open.png) -->
+            <div class="case-row-top">
+              <div class="gallery-item">
+                <img src="Projects/case/close.png" alt="Case Milanesissime copertina chiusa" loading="lazy" decoding="async">
+              </div>
+              <div class="gallery-item">
+                <img src="Projects/case/open.png" alt="Case Milanesissime pagine aperte" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <!-- 2. SECONDA RIGA: Immagine centrale (win.jpg) + Descrizione a destra -->
+            <div class="case-row-bottom">
+              <div class="gallery-item case-win-img">
+                <img src="Projects/case/win.jpg" alt="Menzione speciale Corraini" loading="lazy" decoding="async">
+              </div>
+              <p class="side-caption case-desc" data-i18n="p5.cap1">
+                A sinistra, l’attestato di vittoria e la menzione speciale conferiti da Corraini Edizioni nell’ambito della call editoriale. In basso, l’installazione presso BASE Milano, dove erano esposti i progetti selezionati e raccolti nel volume "Case Milanesissime - Versione estesa".
+              </p>
+            </div>
+
+            <!-- 3. TERZA RIGA: Allestimento Fuorisalone -->
+            <div class="case-row-final">
+              <div class="gallery-item">
+                <img src="Projects/case/fuorisalone1.jpg" alt="Allestimento Fuorisalone 1" loading="lazy" decoding="async">
+              </div>
+              <div class="gallery-item">
+                <img src="Projects/case/fuorisalone2.jpg" alt="Allestimento Fuorisalone 2" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- PROGETTO 6: Savoiazen -->
+      <details class="project p-savoiazen">
+        <summary>
+          <span class="project-title">Savoiazen</span>
+          <span class="close-x">×</span>
+        </summary>
+
+        <div class="project-chips">
+          <span class="chip">INTERIOR DESIGN</span>
+          <span class="chip">COLIVING</span>
+          <span class="chip">CONCEPT</span>
+        </div>
+
+        <div class="project-content">
+          <div class="project-intro-center">
+            <p class="project-big-desc" data-i18n="p6.desc">
+              Savoiazen è un co-living incentrato sul benessere psico-fisico attraverso la meditazione e la terapia di gruppo secondo un concetto giapponese di stile di vita. Avere fiducia e rispetto per gli altri, mettersi in gioco come membri attivi della comunità, dare valore alla quotidianità, riprendere il controllo di se stessi sono solo alcuni dei principi alla base della filosofia del nostro co-living. Non è solo un percorso terapeutico, la struttura è aperta a chiunque cerchi un ambiente sereno, rilassante e accogliente dove studiare, lavorare, creare e trovare ispirazione. Situato nel cuore del Trentino Alto-Adige, regione del nord Italia, la cultura giapponese e la tradizione locale trovano un punto di fusione nei servizi, nelle attività indoor e outdoor e nel design creando un ambiente insolito e innovativo per vivere le Alpi in modo unico e originale.
+            </p>
+            <div class="project-info-item">
+              <span class="info-label" data-i18n="meta.client">Cliente</span>
+              <span class="info-value">Politecnico di Milano</span>
+            </div>
+            <div class="project-info-item">
+              <span class="info-label" data-i18n="meta.year">Anno</span>
+              <span class="info-value">2022</span>
+            </div>
+          </div>
+
+          <div class="project-gallery gallery-savoiazen">
+            <!-- 1. blocco.png -->
+            <div class="savoiazen-full-img">
+              <img src="Projects/savoiazen/blocco.png" alt="Savoiazen Blocco" loading="lazy" decoding="async">
+            </div>
+
+            <!-- 3. blocco2.png -->
+            <div class="savoiazen-full-img">
+              <img src="Projects/savoiazen/blocco2.png" alt="Savoiazen Blocco 2" loading="lazy" decoding="async">
+            </div>
+
+            <!-- 4. blocco3.png -->
+            <div class="savoiazen-full-img">
+              <img src="Projects/savoiazen/blocco3.png" alt="Savoiazen Blocco 3" loading="lazy" decoding="async">
+            </div>
+
+            <!-- Descrizione 1 + poco spazio + blocco5.png -->
+            <div class="savoiazen-caption-group">
+              <p class="savoiazen-desc" data-i18n="p6.cap1">
+                Progetto finalista nella categoria Academia (students &amp; PHD) ai <a href="https://www.colivingawards.com/finalists/interior-design-savoiazen-2022" target="_blank" rel="noopener noreferrer" class="savoiazen-link">Coliving Award</a> e pubblicato nella rivista “Fostering Innovation within coliving 2022”.
+              </p>
+              <div class="savoiazen-full-img">
+                <img src="Projects/savoiazen/blocco5.png" alt="Savoiazen Blocco 5" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <!-- Descrizione 2 + poco spazio + blocco6.png -->
+            <div class="savoiazen-caption-group">
+              <p class="savoiazen-desc" data-i18n="p6.cap2">
+                Progetto esposto durante la mostra DesignXDesigners presso il Politecnico di Milano durante il <a href="https://www.fuorisalone.it/it/2022/eventi/2164/Beautiful-sustainable-together-POLIMI-DESIGN-SYSTEM-Design-X-Designers" target="_blank" rel="noopener noreferrer" class="savoiazen-link">Fuorisalone 2022</a>.
+              </p>
+              <div class="savoiazen-full-img">
+                <img src="Projects/savoiazen/blocco6.png" alt="Savoiazen Blocco 6" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- PROGETTO 7: Il giardino dei tarocchi -->
+      <details class="project p-7">
+        <summary>
+          <span class="project-title">Il giardino dei tarocchi</span>
+          <span class="close-x">×</span>
+        </summary>
+
+        <div class="project-chips">
+          <span class="chip">INTERIOR DESIGN</span>
+          <span class="chip">BRAND IDENTITY</span>
+          <span class="chip">VISUAL DESIGN</span>
+        </div>
+
+        <div class="project-content">
+          <div class="project-intro-center">
+            <p class="project-big-desc" data-i18n="p7.desc">
+              Le leggende sui fantasmi e sui vampiri che popolavano l’Isola del Lazzaretto Nuovo all’epoca dell’epidemia di peste nel XII secolo, le tradizioni magiche ed esoteriche di una Venezia misteriosa che sopravvivono ancora oggi sono le fondamenta de “Il Giardino dei Tarocchi”. Questo è il nome che è stato attribuito al verde racchiuso dentro le cinta murarie del Lazzaretto Nuovo, un luogo fortemente influenzato dal linguaggio metafisico, non solo da un punto di vista formale attraverso le sue geometrie pure e semplici e il contrasto tra pieni e vuoti, ma anche da un punto di vista emozionale. 
+Il risultato è uno spazio che ha mantenuto il genius loci, nonchè gli elementi naturali e prodotti dall’uomo nel corso della storia come, per esempio, le statue rinvenute dagli scavi archeologici. Viene riconvertito in luogo di esposizione, di ricerca, di attività creative e sociali e scenografia di performance artistiche, resa fruibile a un pubblico più vasto ed eterogeneo possibile.
+            </p>
+            <div class="project-info-item">
+              <span class="info-label" data-i18n="meta.client">Cliente</span>
+              <span class="info-value" data-i18n="client.university">Progetto universitario</span>
+            </div>
+            <div class="project-info-item">
+              <span class="info-label" data-i18n="meta.year">Anno</span>
+              <span class="info-value">2022</span>
+            </div>
+          </div>
+
+          <div class="project-gallery gallery-tarocchi">
+            <div class="tarocchi-interactive-container">
+              <!-- Numero 1 -->
+              <div class="tarocchi-hotspot hotspot-1"></div>
+              <img src="Projects/Tarocchi/asso.png" alt="Planimetria Il Giardino dei Tarocchi" class="tarocchi-base-img" loading="lazy" decoding="async">
+              <img src="Projects/Tarocchi/cowork.png" alt="Dettaglio Coworking" class="tarocchi-hover-img hover-1" loading="lazy" decoding="async">
+
+              <!-- Numero 2: Siepi -->
+              <div class="tarocchi-hotspot hotspot-2"></div>
+              <img src="Projects/Tarocchi/gisiepi.gif" alt="Dettaglio Siepi" class="tarocchi-hover-img hover-2" loading="lazy" decoding="async">
+
+              <!-- Numero 3: Bimbi -->
+              <div class="tarocchi-hotspot hotspot-3"></div>
+              <img src="Projects/Tarocchi/gibimbi.gif" alt="Dettaglio Bimbi" class="tarocchi-hover-img hover-3" loading="lazy" decoding="async">
+
+              <!-- Numero 4: Notte -->
+              <div class="tarocchi-hotspot hotspot-4"></div>
+              <img src="Projects/Tarocchi/ginotte.gif" alt="Dettaglio Notte" class="tarocchi-hover-img hover-4" loading="lazy" decoding="async">
+
+                            <!-- Numero 5: Lib -->
+              <div class="tarocchi-hotspot hotspot-5"></div>
+              <img src="Projects/Tarocchi/lib.png" alt="Dettaglio Lib" class="tarocchi-hover-img hover-5" loading="lazy" decoding="async">
+
+            </div>
+          </div>
+
+          <!-- PRIMA IMMAGINE BLOCCO A TUTTO SCHERMO -->
+          <div class="tarocchi-row-full">
+            <img src="Projects/Tarocchi/blocco.png" alt="Blocco Tarocchi 1" loading="lazy" decoding="async">
+          </div>
+
+          <!-- SECONDA IMMAGINE BLOCCO 2 A TUTTO SCHERMO -->
+          <div class="tarocchi-row-full blocco-1-margin">
+            <img src="Projects/Tarocchi/blocco1.png" alt="Blocco Tarocchi 2" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </details>
+
+      <!-- PROGETTO 8: Gli stili del corpo -->
+      <details class="project p-8">
+        <summary>
+          <span class="project-title">Gli stili del corpo</span>
+          <span class="close-x">×</span>
+        </summary>
+
+        <div class="project-chips">
+          <span class="chip">EXHIBITION</span>
+          <span class="chip">MODEL</span>
+          <span class="chip">CRAFTY</span>
+        </div>
+
+        <div class="project-content">
+          <div class="project-intro-center">
+            <p class="project-big-desc" data-i18n="p8.desc">
+              "Gli stili del corpo“ è stata una mostra svoltasi nel 1988 alla rotonda della besana a Milano, a cura di Gianni Sassi e Studio Azzurro. Durante il workshop interdisciplinare, ci è stata data l’opportunità di lavorare a stretto contatto con lo studio. Il gruppo di cui facevo parte si è occupato della realizzazione del modello in scala per la mostra su Gianni Sassi “Gioia e Rivoluzione“,svoltasi nel febbraio 2025 presso l'ADI Design Museum. In particolare, mi sono concetrato sulla parte digitale, con l’assemblaggio degli schermi led, la realizzazione dei loro chassis e del giradischi in scala.
+            </p>
+            <div class="project-info-item">
+              <span class="info-label" data-i18n="meta.client">Cliente</span>
+              <span class="info-value">Politecnico di Milano X Studio Azzurro</span>
+            </div>
+            <div class="project-info-item">
+              <span class="info-label" data-i18n="meta.year">Anno</span>
+              <span class="info-value">2023</span>
+            </div>
+          </div>
+
+          <div class="project-gallery gallery-corpo">
+            <!-- 1. FILA 6 OGGETTI DA BORDO A BORDO VIEWPORT -->
+            <div class="corpo-row-6">
+              <img src="Projects/corpo/ponte.png" alt="Ponte" loading="lazy" decoding="async">
+              <img src="Projects/corpo/tacco.png" alt="Tacco" loading="lazy" decoding="async">
+              <img src="Projects/corpo/bottiglia.png" alt="Bottiglia" loading="lazy" decoding="async">
+              <img src="Projects/corpo/mic.png" alt="Mic" loading="lazy" decoding="async">
+              <img src="Projects/corpo/lattina.png" alt="Lattina" loading="lazy" decoding="async">
+              <img src="Projects/corpo/juke.png" alt="Juke" loading="lazy" decoding="async">
+            </div>
+
+            <!-- 2. MOSAICO CENTRALE CON SPIGOLI A CONTATTO -->
+            <div class="corpo-mosaic">
+              <div class="corpo-mod1">
+                <img src="Projects/corpo/mod1.jpg" alt="Mod 1" loading="lazy" decoding="async">
+              </div>
+
+              <div class="corpo-mod2-row">
+                <p class="side-caption corpo-desc-1" data-i18n="p8.cap1">
+                  Dettagli del modello in scala realizzato per la mostra su Gianni Sassi “Gioia e Rivoluzione"
+                </p>
+                <div class="corpo-mod2">
+                  <img src="Projects/corpo/mod2.jpg" alt="Mod 2" loading="lazy" decoding="async">
+                </div>
+              </div>
+
+              <div class="corpo-mod3">
+                <img src="Projects/corpo/mod3.jpg" alt="Mod 3" loading="lazy" decoding="async">
+              </div>
+
+              <div class="corpo-mod4">
+                <img src="Projects/corpo/mod4.jpg" alt="Mod 4" loading="lazy" decoding="async">
+              </div>
+
+              <div class="corpo-mod5">
+                <img src="Projects/corpo/mod5.jpg" alt="Mod 5" loading="lazy" decoding="async">
+              </div>
+
+              <div class="corpo-mostra">
+                <img src="Projects/corpo/mostra.jpg" alt="Mostra Gianni Sassi" loading="lazy" decoding="async">
+              </div>
+
+              <div class="corpo-final-row">
+                <div class="corpo-final-img">
+                  <img src="Projects/corpo/modmostra.jpg" alt="Allestimento museo" loading="lazy" decoding="async">
+                </div>
+              </div>
+
+              <div class="corpo-final-row corpo-row-extra">
+                <div class="corpo-final-img corpo-img-right">
+                  <img src="Projects/corpo/modmostra3.jpg" alt="Dettaglio allestimento mostra" loading="lazy" decoding="async">
+                </div>
+                <p class="side-caption corpo-desc-2" data-i18n="p8.cap2">
+                  Allestimento finale presso l'ADI Design Museum di Milano per la mostra dedicata a Gianni Sassi.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <footer id="contact">
+      <div class="footer-bottom">
+        <span>PORTFOLIO / 2026</span>
+        <a href="#top" data-i18n="nav.backTop">TORNA SU ↑</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
