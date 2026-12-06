@@ -1372,6 +1372,75 @@ summary:focus-visible {
     display: none !important;
   }
 }
+/* ==========================================
+   PROGETTO 6: SAVOIAZEN (FULL SCREEN & LINKS)
+   ========================================== */
+.project-gallery.gallery-savoiazen {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 80px !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-top: 24px !important;
+  margin-bottom: 0 !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  padding: 0 !important;
+}
+
+.savoiazen-full-img {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  justify-content: center;
+}
+
+.project-gallery.gallery-savoiazen .savoiazen-full-img img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  display: block !important;
+  object-fit: contain !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+.savoiazen-caption-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 80px !important;
+  width: 100%;
+}
+
+.savoiazen-desc {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 5%;
+  font-size: clamp(11px, 0.95vw, 13.5px) !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+  letter-spacing: -0.01em !important;
+  text-align: center;
+  color: var(--ink);
+}
+
+.savoiazen-link {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: opacity 0.2s ease;
+}
+
+.savoiazen-link:hover {
+  opacity: 0.6;
+}
+
 
 /* ==========================================
    DARK MODE & CIRCULAR VIEW TRANSITION
