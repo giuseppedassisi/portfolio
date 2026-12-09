@@ -99,7 +99,6 @@ projects.forEach((project) => {
       });
     }
 
-
     // Riavvia l'animazione delle chips
     const chips = project.querySelectorAll(".chip");
     chips.forEach((chip) => {
@@ -353,7 +352,7 @@ function setupNdaOverlays() {
     overlay.innerHTML = `
       <div class="nda-box">
         <span class="nda-tag" data-i18n="nda.tag">PROGETTO RISERVATO / NDA</span>
-        <p class="nda-text" data-i18n="nda.desc">Per motivi di riservatezza, i materiali visivi di questo progetto non sono ancora pubblici.</p>
+        <p class="nda-text" data-i18n="nda.desc">Per motivi di riservatezza, i materiali visivi di questo progetto non sono pubblici.</p>
         <a href="mailto:giuseppe.d.000@gmail.com?subject=${encodeURIComponent(
           `Richiesta informazioni: ${projectName}`
         )}" class="text-link nda-link" data-project="${projectName}" data-i18n="nda.cta">↳ Contattami per parlarne</a>
@@ -391,15 +390,15 @@ const translations = {
 
     // Progetto 1: Generali Red Studio
     "p1.desc":
-      "Red Studio è più di un semplice design system, è un hub progettato per raccogliere e organizzare tutti gli elementi che definiscono l’identità del brand Generali. Dalle foundations, come loghi, colori e tipografia, ai materiali di comunicazione, alle linee guida di governance e alle risorse per i prodotti digitali e fisici, la piattaforma offre un punto di riferimento condiviso e accessibile. Organizzato in tre aree, Brand Foundations, Communication Assets e Digital Products, il progetto mira a garantire coerenza visiva e uniformità nell’applicazione del brand in tutte le country in cui Generali è presente. Realizzato con zeroheight, il sito riprende il linguaggio visivo di Generali, arricchendolo con un elemento distintivo: una griglia che funge da filo conduttore, creando continuità tra le diverse sezioni e rafforzando la coerenza dell’intera esperienza.",
+      "Red Studio è più di un semplice design system: è un hub progettato per raccogliere e organizzare tutti gli elementi che definiscono l’identità del brand Generali. Dalle foundations, come loghi, colori e tipografia, ai materiali di comunicazione, alle linee guida di governance e alle risorse per i prodotti digitali e fisici, la piattaforma offre un punto di riferimento condiviso e accessibile. Organizzato in tre aree, Brand Foundations, Communication Assets e Digital Products, il progetto mira a garantire coerenza visiva e uniformità nell’applicazione del brand in tutte le country in cui Generali è presente. Realizzato con zeroheight, il sito riprende il linguaggio visivo di Generali, arricchendolo con un elemento distintivo: una griglia che funge da filo conduttore, creando continuità tra le diverse sezioni e rafforzando la coerenza dell’intera esperienza.",
     "p1.cap1":
-      "Hero banner per la homepage Generali, progettata per presentare attraverso una composizione modulare i diversi elementi del brand e introdurre il concetto di Design System.",
+      "Hero banner per la homepage Generali, progettato per presentare attraverso una composizione modulare i diversi elementi del brand e introdurre il concetto di Design System.",
     "p1.cap2":
       "Video motion graphic dedicato a Red Studio, pensato per presentarne in modo dinamico identità, struttura e funzionalità. Il racconto accompagna alla scoperta dei suoi elementi, del ruolo dell’intelligenza artificiale e delle persone a cui si rivolge.",
     "p1.cap3":
-      "Hero banner progettate per introdurre le sezioni Brand Foundations, Communication Assets e Digital Products. Riprendendo il linguaggio visivo della homepage, ciascuna composizione valorizza gli elementi del brand e anticipa i contenuti della rispettiva sezione.",
+      "Hero banner progettati per introdurre le sezioni Brand Foundations, Communication Assets e Digital Products. Riprendendo il linguaggio visivo della homepage, ciascuna composizione valorizza gli elementi del brand e anticipa i contenuti della rispettiva sezione.",
 
-        // Progetto 2: Generali conversational
+    // Progetto 2: Generali conversational
     "p2.desc":
       "Generali Conversational è un progetto di UX/UI design che esplora nuove modalità di interazione con un assistente virtuale attraverso flussi di conversazione simulati, pensati per supportare l’utente in diverse esigenze assicurative. Il design combina un linguaggio visivo contemporaneo, caratterizzato da gradienti e dal trend del liquid glass, con l’identità visiva di Generali. I componenti esistenti della design library sono stati reinterpretati e adattati, mantenendo coerenza con il brand attraverso l’utilizzo della palette cromatica, delle icone e delle illustrazioni ufficiali. Particolare attenzione è stata dedicata all’accessibilità, considerando dimensioni e leggibilità dei testi, contrasto cromatico e chiarezza degli elementi dell’interfaccia, per garantire un’esperienza intuitiva e inclusiva.",
     "p2.cap1":
@@ -409,7 +408,7 @@ const translations = {
     "p3.desc":
       "RoomBird è un’app che semplifica la ricerca di stanze in affitto e coinquilini a Milano, trasformandola in un’esperienza ispirata alle dinamiche delle app di dating. Attraverso un sistema di matching basato su intelligenza artificiale, mette in relazione persone con abitudini, preferenze e stili di vita compatibili. La piattaforma integra due modalità di ricerca, dedicate a chi cerca un coinquilino e a chi cerca una stanza, affiancate da strumenti per la gestione degli annunci, dei profili e delle comunicazioni con i proprietari.",
     "p3.cap1":
-      "Walkthrough interattivo progettato per introdurre le principali funzionalità dell’app e guidare l’utente nella navigazione. Il percorso anticipa gli strumenti disponibili, prima di accedere alla fase successiva di registrazione e personalizzazione del profilo.",
+      "Walkthrough interattivo progettato per introdurre le principali funzionalità dell’app e guidare l’utente nella navigazione. Il percorso anticipa gli strumenti disponibili prima di accedere alla fase successiva di registrazione e personalizzazione del profilo.",
     "p3.cap2":
       "Sistema di matching che combina interazione swipe e criteri di compatibilità per mettere in relazione persone con abitudini e stili di vita affini, facilitando il primo contatto in chat.",
     "p3.cap3":
@@ -429,27 +428,27 @@ const translations = {
 
     // Progetto 5: Case Milanesissime
     "p5.desc":
-      "“Disegna la tua Casa Milanesissima“ è una iniziativa ispirata al libro iconico e satirico “Case Milanesissime - Piante dell’abitare del XXI secolo”, un compendio di piante surreali di appartamenti immaginari offerti in affito o in vendita a Milano, inserito nell’ADI Design Index 2022. Per il FuoriSalone 2023 Alvar Aaltissimo, insieme a Corraini Edizioni e lo studio di prototipazione Miocugino, ha organizzato al BASE Milano una esposizione di piante architettoniche disegnate dai partecipanti alla Open Call, mettendo in palio premi e menzioni. Il mio progetto, “Casa molto carina“, ispirata alla canzone dello zecchino d’oro, ha ricevuto una menzione speciale da Corraini Edizioni.",
+      "“Disegna la tua Casa Milanesissima” è un’iniziativa ispirata al libro iconico e satirico “Case Milanesissime - Piante dell’abitare del XXI secolo”, un compendio di piante surreali di appartamenti immaginari offerti in affitto o in vendita a Milano, inserito nell’ADI Design Index 2022. Per il Fuorisalone 2023 Alvar Aaltissimo, insieme a Corraini Edizioni e allo studio di prototipazione Miocugino, ha organizzato al BASE Milano un’esposizione di piante architettoniche disegnate dai partecipanti alla Open Call, mettendo in palio premi e menzioni. Il mio progetto, “Casa molto carina”, ispirato alla canzone dello Zecchino d’Oro, ha ricevuto una menzione speciale da Corraini Edizioni.",
     "p5.cap1":
       'A sinistra, l’attestato di vittoria e la menzione speciale conferiti da Corraini Edizioni nell’ambito della call editoriale. In basso, l’installazione presso BASE Milano, dove erano esposti i progetti selezionati e raccolti nel volume "Case Milanesissime - Versione estesa".',
 
     // Progetto 6: Savoiazen
     "p6.desc":
-      "Savoiazen è un co-living incentrato sul benessere psico-fisico attraverso la meditazione e la terapia di gruppo secondo un concetto giapponese di stile di vita. Avere fiducia e rispetto per gli altri, mettersi in gioco come membri attivi della comunità, dare valore alla quotidianità, riprendere il controllo di se stessi sono solo alcuni dei principi alla base della filosofia del nostro co-living. Non è solo un percorso terapeutico, la struttura è aperta a chiunque cerchi un ambiente sereno, rilassante e accogliente dove studiare, lavorare, creare e trovare ispirazione. Situato nel cuore del Trentino Alto-Adige, regione del nord Italia, la cultura giapponese e la tradizione locale trovano un punto di fusione nei servizi, nelle attività indoor e outdoor e nel design creando un ambiente insolito e innovativo per vivere le Alpi in modo unico e originale.",
+      "Savoiazen è un co-living incentrato sul benessere psico-fisico attraverso la meditazione e la terapia di gruppo secondo un concetto giapponese di stile di vita. Avere fiducia e rispetto per gli altri, mettersi in gioco come membri attivi della comunità, dare valore alla quotidianità, riprendere il controllo di se stessi sono solo alcuni dei principi alla base della filosofia del nostro co-living. Non è solo un percorso terapeutico: la struttura è aperta a chiunque cerchi un ambiente sereno, rilassante e accogliente dove studiare, lavorare, creare e trovare ispirazione. Situato nel cuore del Trentino-Alto Adige, regione del Nord Italia, il co-living fonde cultura giapponese e tradizione locale nei servizi, nelle attività indoor e outdoor e nel design, creando un ambiente insolito e innovativo per vivere le Alpi in modo unico e originale.",
     "p6.cap1":
-      'Progetto finalista nella categoria Academia (students &amp; PHD) ai <a href="https://www.colivingawards.com/finalists/interior-design-savoiazen-2022" target="_blank" rel="noopener noreferrer" class="savoiazen-link">Coliving Award</a> e pubblicato nella rivista “Fostering Innovation within coliving 2022”.',
+      'Progetto finalista nella categoria Academia (students &amp; PhD) ai <a href="https://www.colivingawards.com/finalists/interior-design-savoiazen-2022" target="_blank" rel="noopener noreferrer" class="savoiazen-link">Coliving Award</a> e pubblicato nella rivista “Fostering Innovation within coliving 2022”.',
     "p6.cap2":
-      'Progetto esposto durante la mostra DesignXDesigners presso il Politecnico di Milano durante il <a href="https://www.fuorisalone.it/it/2022/eventi/2164/Beautiful-sustainable-together-POLIMI-DESIGN-SYSTEM-Design-X-Designers" target="_blank" rel="noopener noreferrer" class="savoiazen-link">Fuorisalone 2022</a>.',
+      'Progetto esposto alla mostra DesignXDesigners presso il Politecnico di Milano durante il <a href="https://www.fuorisalone.it/it/2022/eventi/2164/Beautiful-sustainable-together-POLIMI-DESIGN-SYSTEM-Design-X-Designers" target="_blank" rel="noopener noreferrer" class="savoiazen-link">Fuorisalone 2022</a>.',
 
     // Progetto 7: Il giardino dei tarocchi
     "p7.desc":
-      "Le leggende sui fantasmi e sui vampiri che popolavano l’Isola del Lazzaretto Nuovo all’epoca dell’epidemia di peste nel XII secolo, le tradizioni magiche ed esoteriche di una Venezia misteriosa che sopravvivono ancora oggi sono le fondamenta de “Il Giardino dei Tarocchi”. Questo è il nome che è stato attribuito al verde racchiuso dentro le cinta murarie del Lazzaretto Nuovo, un luogo fortemente influenzato dal linguaggio metafisico, non solo da un punto di vista formale attraverso le sue geometrie pure e semplici e il contrasto tra pieni e vuoti, ma anche da un punto di vista emozionale. Il risultato è uno spazio che ha mantenuto il genius loci, nonchè gli elementi naturali e prodotti dall’uomo nel corso della storia come, per esempio, le statue rinvenute dagli scavi archeologici. Viene riconvertito in luogo di esposizione, di ricerca, di attività creative e sociali e scenografia di performance artistiche, resa fruibile a un pubblico più vasto ed eterogeneo possibile.",
+      "Le leggende sui fantasmi e sui vampiri che popolavano l’Isola del Lazzaretto Nuovo all’epoca dell’epidemia di peste nel XII secolo e le tradizioni magiche ed esoteriche di una Venezia misteriosa che sopravvivono ancora oggi sono le fondamenta de “Il Giardino dei Tarocchi”. Questo è il nome che è stato attribuito al verde racchiuso dentro la cinta muraria del Lazzaretto Nuovo, un luogo fortemente influenzato dal linguaggio metafisico, non solo da un punto di vista formale attraverso le sue geometrie pure e semplici e il contrasto tra pieni e vuoti, ma anche da un punto di vista emozionale. Il risultato è uno spazio che ha mantenuto il genius loci, nonché gli elementi naturali e prodotti dall’uomo nel corso della storia come, per esempio, le statue rinvenute dagli scavi archeologici. Viene riconvertito in luogo di esposizione, di ricerca, di attività creative e sociali e scenografia di performance artistiche, reso fruibile a un pubblico più vasto ed eterogeneo possibile.",
 
     // Progetto 8: Gli stili del corpo
     "p8.desc":
-      '"Gli stili del corpo“ è stata una mostra svoltasi nel 1988 alla rotonda della besana a Milano, a cura di Gianni Sassi e Studio Azzurro. Durante il workshop interdisciplinare, ci è stata data l’opportunità di lavorare a stretto contatto con lo studio. Il gruppo di cui facevo parte si è occupato della realizzazione del modello in scala per la mostra su Gianni Sassi “Gioia e Rivoluzione“,svoltasi nel febbraio 2025 presso l\'ADI Design Museum. In particolare, mi sono concetrato sulla parte digitale, con l’assemblaggio degli schermi led, la realizzazione dei loro chassis e del giradischi in scala.',
+      '“Gli stili del corpo” è stata una mostra svoltasi nel 1988 alla Rotonda della Besana a Milano, a cura di Gianni Sassi e Studio Azzurro. Durante il workshop interdisciplinare ci è stata data l’opportunità di lavorare a stretto contatto con lo studio. Il gruppo di cui facevo parte si è occupato della realizzazione del modello in scala per la mostra su Gianni Sassi “Gioia e Rivoluzione”, svoltasi nel febbraio 2025 presso l\'ADI Design Museum. In particolare, mi sono concentrato sulla parte digitale, con l’assemblaggio degli schermi LED, la realizzazione dei loro chassis e del giradischi in scala.',
     "p8.cap1":
-      'Dettagli del modello in scala realizzato per la mostra su Gianni Sassi “Gioia e Rivoluzione"',
+      'Dettagli del modello in scala realizzato per la mostra su Gianni Sassi “Gioia e Rivoluzione”.',
     "p8.cap2":
       "Allestimento finale presso l'ADI Design Museum di Milano per la mostra dedicata a Gianni Sassi.",
 
@@ -493,7 +492,7 @@ const translations = {
     "p1.cap3":
       "Hero banners designed to introduce the Brand Foundations, Communication Assets, and Digital Products sections. Echoing the visual language of the homepage, each composition highlights the brand elements and previews the content of its respective section.",
 
-        // Project 2: Generali conversational
+    // Project 2: Generali conversational
     "p2.desc":
       "Generali Conversational is a UX/UI design project that explores new ways of interacting with a virtual assistant through simulated conversation flows, designed to support users with various insurance needs. The design combines a contemporary visual language, characterized by gradients and the liquid glass trend, with Generali’s brand identity. Existing components from the design library were reinterpreted and adapted, maintaining brand consistency through the use of the official color palette, icons, and illustrations. Particular attention was paid to accessibility, taking into account text size and legibility, color contrast, and interface clarity to ensure an intuitive and inclusive experience.",
     "p2.cap1":
@@ -543,7 +542,7 @@ const translations = {
     "p8.desc":
       "“Gli stili del corpo” was an exhibition held in 1988 at the Rotonda della Besana in Milan, curated by Gianni Sassi and Studio Azzurro. During the interdisciplinary workshop, we had the opportunity to work closely with the studio. My team was responsible for building the scale model for the Gianni Sassi exhibition “Gioia e Rivoluzione,” held in February 2025 at the ADI Design Museum. Specifically, I focused on the digital components, assembling the LED screens and crafting their custom housings as well as the scale turntable.",
     "p8.cap1":
-      "Details of the scale model created for the Gianni Sassi exhibition “Gioia e Rivoluzione”",
+      "Details of the scale model created for the Gianni Sassi exhibition “Gioia e Rivoluzione”.",
     "p8.cap2":
       "Final exhibition setup at the ADI Design Museum in Milan for the show dedicated to Gianni Sassi.",
 
@@ -617,7 +616,7 @@ function bindTranslationTargets() {
   bind(".p-1 .gallery-generali .side-caption", "p1.cap2", 1);
   bind(".p-1 .gallery-generali .side-caption", "p1.cap3", 2);
 
-    bind(".p-2 .project-intro-center .project-big-desc", "p2.desc");
+  bind(".p-2 .project-intro-center .project-big-desc", "p2.desc");
   bind(".p-2 .conv-hero-caption", "p2.cap1");
 
   bind(".p-3 .project-intro-center .project-big-desc", "p3.desc");
@@ -755,3 +754,278 @@ if (langSwitch) {
     }
   });
 }
+
+// ==========================================
+// TRACCIAMENTO PROVENIENZA DA CONTACT & INTRO GRID
+// ==========================================
+if (!document.querySelector(".project-index")) {
+  try {
+    sessionStorage.setItem("portfolio-from-contact", "1");
+  } catch (_) {}
+}
+
+function runEditorialGridIntro() {
+  const root = document.documentElement;
+  if (!root.classList.contains("intro-animating")) return;
+
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("class", "intro-grid-overlay");
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("aria-hidden", "true");
+
+  const eyebrowEl = document.querySelector(".intro .eyebrow");
+  const h1El = document.querySelector(".intro h1");
+  const indexLabelEl = document.querySelector(".index-label");
+  const projectIndexEl = document.querySelector(".project-index");
+  const footerEl = document.querySelector("footer");
+  const footerBottomEl = document.querySelector(".footer-bottom");
+
+  // Definizione dinamica delle guide (così possono ricalcolarsi al resize / full screen)
+  const lineSpecs = [];
+
+  // 1. Guide verticali: margini laterali + colonne interne
+  [0, 0.25, 0.5, 0.75, 1].forEach((ratio) => {
+    lineSpecs.push({ kind: "vertical", ratio });
+  });
+
+  // 2. Guide orizzontali allineate alle righe reali del layout
+  lineSpecs.push({ kind: "h-header" });
+  if (eyebrowEl) lineSpecs.push({ kind: "h-bottom", el: eyebrowEl });
+  if (h1El) lineSpecs.push({ kind: "h-bottom", el: h1El });
+  if (indexLabelEl) {
+    lineSpecs.push({ kind: "h-top", el: indexLabelEl });
+    lineSpecs.push({ kind: "h-bottom", el: indexLabelEl });
+  }
+
+  projects.forEach((proj) => {
+    if (parseFloat(getComputedStyle(proj).borderBottomWidth) > 0) {
+      lineSpecs.push({ kind: "h-bottom", el: proj });
+    }
+  });
+
+  // Rileva la riga reale sopra il footer (su footer o .footer-bottom)
+  let hasFooterTopLine = false;
+  [footerEl, footerBottomEl].forEach((el) => {
+    if (!el) return;
+    if (parseFloat(getComputedStyle(el).borderTopWidth) > 0) {
+      lineSpecs.push({ kind: "h-top", el });
+      hasFooterTopLine = true;
+    }
+  });
+  if (!hasFooterTopLine && (footerBottomEl || footerEl)) {
+    lineSpecs.push({ kind: "h-top", el: footerBottomEl || footerEl });
+  }
+
+  // 3. Guide diagonali (solo a tutta pagina)
+  lineSpecs.push(
+    { kind: "diag-screen-1" },
+    { kind: "diag-screen-2" }
+  );
+
+  // Mescola casualmente l'ordine di ingresso delle linee (Fisher-Yates)
+  for (let i = lineSpecs.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [lineSpecs[i], lineSpecs[j]] = [lineSpecs[j], lineSpecs[i]];
+  }
+
+  // Crea gli elementi SVG con ritardo progressivo e direzione alternata
+  const renderedLines = lineSpecs.map((spec, idx) => {
+    const line = document.createElementNS(svgNS, "line");
+    line.setAttribute("pathLength", "1");
+    line.style.transitionDelay = `${idx * 55}ms`;
+    svg.appendChild(line);
+    return {
+      line,
+      spec,
+      reverse: Math.random() > 0.5
+    };
+  });
+
+  document.body.appendChild(svg);
+
+  // Ricalcola le coordinate esatte in base alle dimensioni correnti (anche in full screen)
+  const updateGridGeometry = () => {
+    const svgRect = svg.getBoundingClientRect();
+    const vw = svgRect.width || document.documentElement.clientWidth;
+    const vh = svgRect.height || window.innerHeight;
+    if (!vw || !vh) return;
+
+    svg.setAttribute("viewBox", `0 0 ${vw} ${vh}`);
+
+    // Ricava i margini orizzontali reali della gabbia
+    let leftX = vw * 0.05;
+    let rightX = vw - leftX;
+    if (projectIndexEl) {
+      const idxRect = projectIndexEl.getBoundingClientRect();
+      const idxStyle = getComputedStyle(projectIndexEl);
+      const padL = parseFloat(idxStyle.paddingLeft) || 0;
+      const padR = parseFloat(idxStyle.paddingRight) || 0;
+      if (idxRect.left > 1) {
+        leftX = idxRect.left;
+        rightX = idxRect.right;
+      } else if (padL > 1) {
+        leftX = padL;
+        rightX = vw - padR;
+      }
+    }
+
+    const innerWidth = rightX - leftX;
+    const headerBottom = header ? header.getBoundingClientRect().bottom : 50;
+
+    renderedLines.forEach(({ line, spec, reverse }) => {
+      let x1 = 0;
+      let y1 = 0;
+      let x2 = 0;
+      let y2 = 0;
+
+      switch (spec.kind) {
+        case "vertical": {
+          const x = leftX + innerWidth * spec.ratio;
+          x1 = x;
+          y1 = 0;
+          x2 = x;
+          y2 = vh;
+          break;
+        }
+        case "h-header": {
+          x1 = 0;
+          y1 = headerBottom;
+          x2 = vw;
+          y2 = headerBottom;
+          break;
+        }
+        case "h-top": {
+          const y = spec.el.getBoundingClientRect().top;
+          x1 = 0;
+          y1 = y;
+          x2 = vw;
+          y2 = y;
+          break;
+        }
+        case "h-bottom": {
+          const y = spec.el.getBoundingClientRect().bottom;
+          x1 = 0;
+          y1 = y;
+          x2 = vw;
+          y2 = y;
+          break;
+        }
+        case "diag-screen-1":
+          x1 = 0;
+          y1 = 0;
+          x2 = vw;
+          y2 = vh;
+          break;
+        case "diag-screen-2":
+          x1 = vw;
+          y1 = 0;
+          x2 = 0;
+          y2 = vh;
+          break;
+      }
+
+      line.setAttribute("x1", reverse ? x2 : x1);
+      line.setAttribute("y1", reverse ? y2 : y1);
+      line.setAttribute("x2", reverse ? x1 : x2);
+      line.setAttribute("y2", reverse ? y1 : y2);
+    });
+  };
+
+  updateGridGeometry();
+
+  // Aggiornamento fluido durante transizioni full screen, resize e caricamento font
+  let resizeRaf = null;
+  const scheduleGeometryUpdate = () => {
+    if (resizeRaf) cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(() => {
+      updateGridGeometry();
+      resizeRaf = null;
+    });
+  };
+
+  window.addEventListener("resize", scheduleGeometryUpdate);
+  document.addEventListener("fullscreenchange", scheduleGeometryUpdate);
+  document.addEventListener("webkitfullscreenchange", scheduleGeometryUpdate);
+
+  let resizeObserver = null;
+  if (typeof ResizeObserver !== "undefined") {
+    resizeObserver = new ResizeObserver(scheduleGeometryUpdate);
+    resizeObserver.observe(svg);
+    if (projectIndexEl) resizeObserver.observe(projectIndexEl);
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(scheduleGeometryUpdate);
+  }
+
+  // Fase 1: disegna le guide magenta una dopo l'altra in ordine casuale
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      updateGridGeometry();
+      svg.classList.add("is-drawing");
+    });
+  });
+
+  // Helper per far scattare i moduli a ritmo netto
+  const revealStep = (elements, delayMs) => {
+    setTimeout(() => {
+      elements.forEach((el) => {
+        if (el) el.classList.add("is-revealed");
+      });
+    }, delayMs);
+  };
+
+  // Fase 2: scatto tipografico modulo dopo modulo
+  revealStep(
+    [
+      header,
+      document.querySelector(".site-header .wordmark"),
+      document.querySelector(".site-header .header-controls")
+    ],
+    1250
+  );
+
+  revealStep([eyebrowEl], 1360);
+  revealStep([h1El], 1470);
+  revealStep([document.querySelector(".intro-bottom p")], 1580);
+
+  revealStep(
+    [
+      projectIndexEl,
+      indexLabelEl,
+      ...document.querySelectorAll(".index-label span")
+    ],
+    1690
+  );
+
+  projects.forEach((proj, idx) => {
+    revealStep([proj, proj.querySelector("summary")], 1780 + idx * 55);
+  });
+
+  const lastProjectDelay = 1780 + projects.length * 55;
+  revealStep([footerEl, footerBottomEl], lastProjectDelay);
+
+  // Fase 3: le guide magenta dissolvono dolcemente
+  const fadeLinesDelay = lastProjectDelay + 120;
+  setTimeout(() => {
+    svg.classList.add("is-fading");
+  }, fadeLinesDelay);
+
+  // Fase 4: pulizia finale e rimozione listener
+  setTimeout(() => {
+    if (resizeRaf) cancelAnimationFrame(resizeRaf);
+    window.removeEventListener("resize", scheduleGeometryUpdate);
+    document.removeEventListener("fullscreenchange", scheduleGeometryUpdate);
+    document.removeEventListener("webkitfullscreenchange", scheduleGeometryUpdate);
+    if (resizeObserver) resizeObserver.disconnect();
+
+    svg.remove();
+    root.classList.remove("intro-animating");
+    document.querySelectorAll(".is-revealed").forEach((el) => {
+      el.classList.remove("is-revealed");
+    });
+  }, fadeLinesDelay + 800);
+}
+
+runEditorialGridIntro();

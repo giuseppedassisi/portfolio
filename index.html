@@ -10,9 +10,31 @@
   <link rel="apple-touch-icon" href="Projects/icon.png">
   <link rel="stylesheet" href="style.css">
   <script>
-    if (localStorage.getItem("portfolio-theme") === "dark") {
-      document.documentElement.classList.add("dark-theme");
-    }
+    (function () {
+      if (localStorage.getItem("portfolio-theme") === "dark") {
+        document.documentElement.classList.add("dark-theme");
+      }
+
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      var navType = navEntry ? navEntry.type : "navigate";
+      var fromContact = false;
+
+      try {
+        fromContact = sessionStorage.getItem("portfolio-from-contact") === "1";
+        sessionStorage.removeItem("portfolio-from-contact");
+      } catch (_) {}
+
+      if (document.referrer && document.referrer.indexOf("contact.html") !== -1) {
+        fromContact = true;
+      }
+
+      var isDesktop = window.innerWidth > 900;
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (isDesktop && !reduceMotion && (navType === "reload" || (navType === "navigate" && !fromContact))) {
+        document.documentElement.classList.add("intro-animating");
+      }
+    })();
   </script>
   <script src="script.js" defer></script>
 </head>
@@ -76,7 +98,7 @@
         <div class="project-content">
           <div class="project-intro-center">
             <p class="project-big-desc" data-i18n="p1.desc">
-            Red Studio è più di un semplice design system, è un hub progettato per raccogliere e organizzare tutti gli elementi che definiscono l’identità del brand Generali. Dalle foundations, come loghi, colori e tipografia, ai materiali di comunicazione, alle linee guida di governance e alle risorse per i prodotti digitali e fisici, la piattaforma offre un punto di riferimento condiviso e accessibile. Organizzato in tre aree, Brand Foundations, Communication Assets e Digital Products, il progetto mira a garantire coerenza visiva e uniformità nell’applicazione del brand in tutte le country in cui Generali è presente. Realizzato con zeroheight, il sito riprende il linguaggio visivo di Generali, arricchendolo con un elemento distintivo: una griglia che funge da filo conduttore, creando continuità tra le diverse sezioni e rafforzando la coerenza dell’intera esperienza.
+            Red Studio è più di un semplice design system: è un hub progettato per raccogliere e organizzare tutti gli elementi che definiscono l’identità del brand Generali. Dalle foundations, come loghi, colori e tipografia, ai materiali di comunicazione, alle linee guida di governance e alle risorse per i prodotti digitali e fisici, la piattaforma offre un punto di riferimento condiviso e accessibile. Organizzato in tre aree, Brand Foundations, Communication Assets e Digital Products, il progetto mira a garantire coerenza visiva e uniformità nell’applicazione del brand in tutte le country in cui Generali è presente. Realizzato con zeroheight, il sito riprende il linguaggio visivo di Generali, arricchendolo con un elemento distintivo: una griglia che funge da filo conduttore, creando continuità tra le diverse sezioni e rafforzando la coerenza dell’intera esperienza.
             </p>
             <div class="project-info-item">
               <span class="info-label" data-i18n="meta.client">Cliente</span>
@@ -95,11 +117,11 @@
                 <img src="Projects/Generali-Accenture/homepage&subhero/hero-generali.gif" alt="Homepage e Subhero Generali" loading="lazy" decoding="async">
               </div>
               <p class="side-caption" data-i18n="p1.cap1">
-                Hero banner per la homepage Generali, progettata per presentare attraverso una composizione modulare i diversi elementi del brand e introdurre il concetto di Design System.
+                Hero banner per la homepage Generali, progettato per presentare attraverso una composizione modulare i diversi elementi del brand e introdurre il concetto di Design System.
               </p>
             </div>
 
-                       <!-- 2. Descrizione in basso a sinistra (bandiera dx) + Video MP4 a destra -->
+            <!-- 2. Descrizione in basso a sinistra (bandiera dx) + Video MP4 a destra -->
             <div class="gallery-row row-right">
               <p class="side-caption" data-i18n="p1.cap2">
                 Video motion graphic dedicato a Red Studio, pensato per presentarne in modo dinamico identità, struttura e funzionalità. Il racconto accompagna alla scoperta dei suoi elementi, del ruolo dell’intelligenza artificiale e delle persone a cui si rivolge.
@@ -125,7 +147,7 @@
                 <img src="Projects/Generali-Accenture/homepage&subhero/Digital-Product.png" alt="Digital Product" loading="lazy" decoding="async">
               </div>
               <p class="side-caption" data-i18n="p1.cap3">
-                Hero banner progettate per introdurre le sezioni Brand Foundations, Communication Assets e Digital Products. Riprendendo il linguaggio visivo della homepage, ciascuna composizione valorizza gli elementi del brand e anticipa i contenuti della rispettiva sezione.
+                Hero banner progettati per introdurre le sezioni Brand Foundations, Communication Assets e Digital Products. Riprendendo il linguaggio visivo della homepage, ciascuna composizione valorizza gli elementi del brand e anticipa i contenuti della rispettiva sezione.
               </p>
             </div>
 
@@ -188,11 +210,10 @@ Particolare attenzione è stata dedicata all’accessibilità, considerando dime
                   </video>
                 </div>
               </div>
-                           <p class="conv-hero-caption" data-i18n="p2.cap1">
+              <p class="conv-hero-caption" data-i18n="p2.cap1">
                 Interfaccia di benvenuto del Generali Assistant, progettata per introdurre l’esperienza conversazionale e facilitare l’accesso alle principali funzionalità del servizio. Lo sfondo animato, caratterizzato da un gradiente nelle tonalità del rosso Generali, richiama l’identità visiva del brand e conferisce dinamicità all’interfaccia.
               </p>
             </div>
-
 
             <!-- 2. Prima fila da 4 schermate allineate in alto -->
             <div class="conv-row-4">
@@ -231,7 +252,7 @@ Particolare attenzione è stata dedicata all’accessibilità, considerando dime
         </div>
       </details>
 
-            <!-- PROGETTO 3: Roombird -->
+      <!-- PROGETTO 3: Roombird -->
       <details class="project p-3">
         <summary>
           <span class="project-title">Roombird</span>
@@ -240,7 +261,7 @@ Particolare attenzione è stata dedicata all’accessibilità, considerando dime
 
         <div class="project-chips">
           <span class="chip">UX/UI</span>
-          <span class="chip">DIGITAL ETHNOGRAGPHY</span>
+          <span class="chip">DIGITAL ETHNOGRAPHY</span>
           <span class="chip">AI</span>
           <span class="chip">GRAPHIC DESIGN</span>
           <span class="chip">BRANDING</span>
@@ -271,7 +292,7 @@ Particolare attenzione è stata dedicata all’accessibilità, considerando dime
                 <img src="Projects/Roombird/start4.png" alt="Roombird Onboarding 4" loading="lazy" decoding="async">
               </div>
               <p class="side-caption" data-i18n="p3.cap1">
-                Walkthrough interattivo progettato per introdurre le principali funzionalità dell’app e guidare l’utente nella navigazione. Il percorso anticipa gli strumenti disponibili, prima di accedere alla fase successiva di registrazione e personalizzazione del profilo.
+                Walkthrough interattivo progettato per introdurre le principali funzionalità dell’app e guidare l’utente nella navigazione. Il percorso anticipa gli strumenti disponibili prima di accedere alla fase successiva di registrazione e personalizzazione del profilo.
               </p>
             </div>
 
@@ -327,6 +348,8 @@ Particolare attenzione è stata dedicata all’accessibilità, considerando dime
               <p class="rb-birds-caption" data-i18n="p3.cap5">
                 Identità visiva sviluppata attorno al concept “Find your nest”. Diverse specie di uccelli, ognuna associata a differenti abitudini e personalità, rappresentano gli utenti della community. La metafora trasforma la ricerca di una stanza e di nuovi coinquilini nella ricerca del proprio nido, dando coerenza al linguaggio visivo e al concept del brand.
               </p>
+            </div>
+          </div>
         </div>
       </details>
 
@@ -447,8 +470,8 @@ coinvolgente e dinamica.
         <div class="project-content">
           <div class="project-intro-center">
             <p class="project-big-desc" data-i18n="p5.desc">
-              “Disegna la tua Casa Milanesissima“ è una iniziativa ispirata al libro iconico e satirico “Case Milanesissime - Piante dell’abitare del XXI secolo”, un compendio di piante surreali di appartamenti immaginari offerti in affito o in vendita a Milano, inserito nell’ADI Design Index 2022. Per il FuoriSalone 2023 Alvar Aaltissimo, insieme a Corraini Edizioni e lo studio di prototipazione Miocugino, ha organizzato al BASE Milano una esposizione di piante architettoniche disegnate dai partecipanti alla Open Call, mettendo in palio premi e menzioni.
-Il mio progetto, “Casa molto carina“, ispirata alla canzone dello zecchino d’oro, ha ricevuto una menzione speciale da Corraini Edizioni.
+              “Disegna la tua Casa Milanesissima” è un’iniziativa ispirata al libro iconico e satirico “Case Milanesissime - Piante dell’abitare del XXI secolo”, un compendio di piante surreali di appartamenti immaginari offerti in affitto o in vendita a Milano, inserito nell’ADI Design Index 2022. Per il Fuorisalone 2023 Alvar Aaltissimo, insieme a Corraini Edizioni e allo studio di prototipazione Miocugino, ha organizzato al BASE Milano un’esposizione di piante architettoniche disegnate dai partecipanti alla Open Call, mettendo in palio premi e menzioni.
+Il mio progetto, “Casa molto carina”, ispirato alla canzone dello Zecchino d’Oro, ha ricevuto una menzione speciale da Corraini Edizioni.
             </p>
             <div class="project-info-item">
               <span class="info-label" data-i18n="meta.client">Cliente</span>
@@ -510,7 +533,7 @@ Il mio progetto, “Casa molto carina“, ispirata alla canzone dello zecchino d
         <div class="project-content">
           <div class="project-intro-center">
             <p class="project-big-desc" data-i18n="p6.desc">
-              Savoiazen è un co-living incentrato sul benessere psico-fisico attraverso la meditazione e la terapia di gruppo secondo un concetto giapponese di stile di vita. Avere fiducia e rispetto per gli altri, mettersi in gioco come membri attivi della comunità, dare valore alla quotidianità, riprendere il controllo di se stessi sono solo alcuni dei principi alla base della filosofia del nostro co-living. Non è solo un percorso terapeutico, la struttura è aperta a chiunque cerchi un ambiente sereno, rilassante e accogliente dove studiare, lavorare, creare e trovare ispirazione. Situato nel cuore del Trentino Alto-Adige, regione del nord Italia, la cultura giapponese e la tradizione locale trovano un punto di fusione nei servizi, nelle attività indoor e outdoor e nel design creando un ambiente insolito e innovativo per vivere le Alpi in modo unico e originale.
+              Savoiazen è un co-living incentrato sul benessere psico-fisico attraverso la meditazione e la terapia di gruppo secondo un concetto giapponese di stile di vita. Avere fiducia e rispetto per gli altri, mettersi in gioco come membri attivi della comunità, dare valore alla quotidianità, riprendere il controllo di se stessi sono solo alcuni dei principi alla base della filosofia del nostro co-living. Non è solo un percorso terapeutico: la struttura è aperta a chiunque cerchi un ambiente sereno, rilassante e accogliente dove studiare, lavorare, creare e trovare ispirazione. Situato nel cuore del Trentino-Alto Adige, regione del Nord Italia, il co-living fonde cultura giapponese e tradizione locale nei servizi, nelle attività indoor e outdoor e nel design, creando un ambiente insolito e innovativo per vivere le Alpi in modo unico e originale.
             </p>
             <div class="project-info-item">
               <span class="info-label" data-i18n="meta.client">Cliente</span>
@@ -541,7 +564,7 @@ Il mio progetto, “Casa molto carina“, ispirata alla canzone dello zecchino d
             <!-- Descrizione 1 + poco spazio + blocco5.png -->
             <div class="savoiazen-caption-group">
               <p class="savoiazen-desc" data-i18n="p6.cap1">
-                Progetto finalista nella categoria Academia (students &amp; PHD) ai <a href="https://www.colivingawards.com/finalists/interior-design-savoiazen-2022" target="_blank" rel="noopener noreferrer" class="savoiazen-link">Coliving Award</a> e pubblicato nella rivista “Fostering Innovation within coliving 2022”.
+                Progetto finalista nella categoria Academia (students &amp; PhD) ai <a href="https://www.colivingawards.com/finalists/interior-design-savoiazen-2022" target="_blank" rel="noopener noreferrer" class="savoiazen-link">Coliving Award</a> e pubblicato nella rivista “Fostering Innovation within coliving 2022”.
               </p>
               <div class="savoiazen-full-img">
                 <img src="Projects/savoiazen/blocco5.png" alt="Savoiazen Blocco 5" loading="lazy" decoding="async">
@@ -551,7 +574,7 @@ Il mio progetto, “Casa molto carina“, ispirata alla canzone dello zecchino d
             <!-- Descrizione 2 + poco spazio + blocco6.png -->
             <div class="savoiazen-caption-group">
               <p class="savoiazen-desc" data-i18n="p6.cap2">
-                Progetto esposto durante la mostra DesignXDesigners presso il Politecnico di Milano durante il <a href="https://www.fuorisalone.it/it/2022/eventi/2164/Beautiful-sustainable-together-POLIMI-DESIGN-SYSTEM-Design-X-Designers" target="_blank" rel="noopener noreferrer" class="savoiazen-link">Fuorisalone 2022</a>.
+                Progetto esposto alla mostra DesignXDesigners presso il Politecnico di Milano durante il <a href="https://www.fuorisalone.it/it/2022/eventi/2164/Beautiful-sustainable-together-POLIMI-DESIGN-SYSTEM-Design-X-Designers" target="_blank" rel="noopener noreferrer" class="savoiazen-link">Fuorisalone 2022</a>.
               </p>
               <div class="savoiazen-full-img">
                 <img src="Projects/savoiazen/blocco6.png" alt="Savoiazen Blocco 6" loading="lazy" decoding="async">
@@ -577,8 +600,8 @@ Il mio progetto, “Casa molto carina“, ispirata alla canzone dello zecchino d
         <div class="project-content">
           <div class="project-intro-center">
             <p class="project-big-desc" data-i18n="p7.desc">
-              Le leggende sui fantasmi e sui vampiri che popolavano l’Isola del Lazzaretto Nuovo all’epoca dell’epidemia di peste nel XII secolo, le tradizioni magiche ed esoteriche di una Venezia misteriosa che sopravvivono ancora oggi sono le fondamenta de “Il Giardino dei Tarocchi”. Questo è il nome che è stato attribuito al verde racchiuso dentro le cinta murarie del Lazzaretto Nuovo, un luogo fortemente influenzato dal linguaggio metafisico, non solo da un punto di vista formale attraverso le sue geometrie pure e semplici e il contrasto tra pieni e vuoti, ma anche da un punto di vista emozionale. 
-Il risultato è uno spazio che ha mantenuto il genius loci, nonchè gli elementi naturali e prodotti dall’uomo nel corso della storia come, per esempio, le statue rinvenute dagli scavi archeologici. Viene riconvertito in luogo di esposizione, di ricerca, di attività creative e sociali e scenografia di performance artistiche, resa fruibile a un pubblico più vasto ed eterogeneo possibile.
+              Le leggende sui fantasmi e sui vampiri che popolavano l’Isola del Lazzaretto Nuovo all’epoca dell’epidemia di peste nel XII secolo e le tradizioni magiche ed esoteriche di una Venezia misteriosa che sopravvivono ancora oggi sono le fondamenta de “Il Giardino dei Tarocchi”. Questo è il nome che è stato attribuito al verde racchiuso dentro la cinta muraria del Lazzaretto Nuovo, un luogo fortemente influenzato dal linguaggio metafisico, non solo da un punto di vista formale attraverso le sue geometrie pure e semplici e il contrasto tra pieni e vuoti, ma anche da un punto di vista emozionale. 
+Il risultato è uno spazio che ha mantenuto il genius loci, nonché gli elementi naturali e prodotti dall’uomo nel corso della storia come, per esempio, le statue rinvenute dagli scavi archeologici. Viene riconvertito in luogo di esposizione, di ricerca, di attività creative e sociali e scenografia di performance artistiche, reso fruibile a un pubblico più vasto ed eterogeneo possibile.
             </p>
             <div class="project-info-item">
               <span class="info-label" data-i18n="meta.client">Cliente</span>
@@ -609,7 +632,7 @@ Il risultato è uno spazio che ha mantenuto il genius loci, nonchè gli elementi
               <div class="tarocchi-hotspot hotspot-4"></div>
               <img src="Projects/Tarocchi/ginotte.gif" alt="Dettaglio Notte" class="tarocchi-hover-img hover-4" loading="lazy" decoding="async">
 
-                            <!-- Numero 5: Lib -->
+              <!-- Numero 5: Lib -->
               <div class="tarocchi-hotspot hotspot-5"></div>
               <img src="Projects/Tarocchi/lib.png" alt="Dettaglio Lib" class="tarocchi-hover-img hover-5" loading="lazy" decoding="async">
 
@@ -638,13 +661,13 @@ Il risultato è uno spazio che ha mantenuto il genius loci, nonchè gli elementi
         <div class="project-chips">
           <span class="chip">EXHIBITION</span>
           <span class="chip">MODEL</span>
-          <span class="chip">CRAFTY</span>
+          <span class="chip">CRAFT</span>
         </div>
 
         <div class="project-content">
           <div class="project-intro-center">
             <p class="project-big-desc" data-i18n="p8.desc">
-              "Gli stili del corpo“ è stata una mostra svoltasi nel 1988 alla rotonda della besana a Milano, a cura di Gianni Sassi e Studio Azzurro. Durante il workshop interdisciplinare, ci è stata data l’opportunità di lavorare a stretto contatto con lo studio. Il gruppo di cui facevo parte si è occupato della realizzazione del modello in scala per la mostra su Gianni Sassi “Gioia e Rivoluzione“,svoltasi nel febbraio 2025 presso l'ADI Design Museum. In particolare, mi sono concetrato sulla parte digitale, con l’assemblaggio degli schermi led, la realizzazione dei loro chassis e del giradischi in scala.
+              “Gli stili del corpo” è stata una mostra svoltasi nel 1988 alla Rotonda della Besana a Milano, a cura di Gianni Sassi e Studio Azzurro. Durante il workshop interdisciplinare ci è stata data l’opportunità di lavorare a stretto contatto con lo studio. Il gruppo di cui facevo parte si è occupato della realizzazione del modello in scala per la mostra su Gianni Sassi “Gioia e Rivoluzione”, svoltasi nel febbraio 2025 presso l'ADI Design Museum. In particolare, mi sono concentrato sulla parte digitale, con l’assemblaggio degli schermi LED, la realizzazione dei loro chassis e del giradischi in scala.
             </p>
             <div class="project-info-item">
               <span class="info-label" data-i18n="meta.client">Cliente</span>
@@ -675,7 +698,7 @@ Il risultato è uno spazio che ha mantenuto il genius loci, nonchè gli elementi
 
               <div class="corpo-mod2-row">
                 <p class="side-caption corpo-desc-1" data-i18n="p8.cap1">
-                  Dettagli del modello in scala realizzato per la mostra su Gianni Sassi “Gioia e Rivoluzione"
+                  Dettagli del modello in scala realizzato per la mostra su Gianni Sassi “Gioia e Rivoluzione”.
                 </p>
                 <div class="corpo-mod2">
                   <img src="Projects/corpo/mod2.jpg" alt="Mod 2" loading="lazy" decoding="async">

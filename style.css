@@ -1724,3 +1724,84 @@ html.nda-locked .nda-overlay {
   font-size: clamp(12px, 0.95vw, 13.5px);
   font-weight: 500;
 }
+/* ==========================================
+   ANIMAZIONE INIZIALE GRIGLIA EDITORIALE (INDESIGN)
+   ========================================== */
+.intro-grid-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 1;
+  transition: opacity 0.75s cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+.intro-grid-overlay.is-fading {
+  opacity: 0;
+}
+
+.intro-grid-overlay line {
+  stroke: #ff00ff;
+  stroke-width: 0.85;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.75s cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+.intro-grid-overlay.is-drawing line {
+  stroke-dashoffset: 0;
+}
+
+/* Stato iniziale vuoto: nessun fade e nessuno spostamento (solo hard cut) */
+html.intro-animating .site-header:not(.is-revealed) {
+  border-bottom-color: transparent !important;
+}
+
+html.intro-animating .site-header .wordmark:not(.is-revealed),
+html.intro-animating .site-header .header-controls:not(.is-revealed),
+html.intro-animating .intro .eyebrow:not(.is-revealed),
+html.intro-animating .intro h1:not(.is-revealed),
+html.intro-animating .intro-bottom p:not(.is-revealed),
+html.intro-animating .index-label span:not(.is-revealed),
+html.intro-animating .project summary:not(.is-revealed),
+html.intro-animating .footer-bottom:not(.is-revealed) {
+  visibility: hidden !important;
+}
+
+html.intro-animating .project-index:not(.is-revealed),
+html.intro-animating .index-label:not(.is-revealed) {
+  border-top-color: transparent !important;
+  border-bottom-color: transparent !important;
+}
+
+html.intro-animating .project-index:not(.is-revealed)::before,
+html.intro-animating .project-index:not(.is-revealed)::after,
+html.intro-animating .index-label:not(.is-revealed)::before,
+html.intro-animating .index-label:not(.is-revealed)::after,
+html.intro-animating footer:not(.is-revealed)::before,
+html.intro-animating footer:not(.is-revealed)::after,
+html.intro-animating .footer-bottom:not(.is-revealed)::before,
+html.intro-animating .footer-bottom:not(.is-revealed)::after {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+html.intro-animating .project:not(.is-revealed) {
+  border-top-color: transparent !important;
+  border-bottom-color: transparent !important;
+}
+
+html.intro-animating footer:not(.is-revealed),
+html.intro-animating .footer-bottom:not(.is-revealed) {
+  border-top-color: transparent !important;
+  border-bottom-color: transparent !important;
+}
+
+@media (max-width: 900px) {
+  .intro-grid-overlay {
+    display: none !important;
+  }
+}
