@@ -47,8 +47,8 @@ function closeProjectsSilently(projectsToClose, currentProject, headerHeight) {
   window.scrollTo(0, lockedTop);
 }
 
-// Configurazione base dei video
-document.querySelectorAll("video").forEach((video) => {
+// Configurazione base dei video automatici (esclude quelli con controlli manuali)
+document.querySelectorAll("video:not([controls])").forEach((video) => {
   video.loop = true;
   video.muted = true;
   video.playsInline = true;
@@ -57,20 +57,40 @@ document.querySelectorAll("video").forEach((video) => {
 
 projects.forEach((project) => {
   project.addEventListener("toggle", () => {
-    const videos = project.querySelectorAll("video");
+    const allVideos = project.querySelectorAll("video");
+    const autoVideos = project.querySelectorAll("video:not([controls])");
     const isRestrictedProject =
       !isNdaUnlocked &&
       (project.classList.contains("p-1") || project.classList.contains("p-2"));
 
-    // Se il progetto viene CHIUSO o è bloccato da NDA, ferma i video
+    // Se il progetto viene CHIUSO o è bloccato da NDA, ferma tutti i video (anche con audio)
     if (!project.open || isRestrictedProject) {
-      videos.forEach((v) => v.pause());
+      allVideos.forEach((v) => v.pause());
       if (!project.open) return;
     } else {
-      videos.forEach((v) => {
+      autoVideos.forEach((v) => {
         v.play().catch(() => {});
       });
     }
+// Anteprima al secondo 26 per i video con controlli, con avvio da 0:00 al primo Play
+document.querySelectorAll("video[controls]").forEach((video) => {
+  let hasPlayedOnce = false;
+
+  video.addEventListener("loadedmetadata", () => {
+    if (!hasPlayedOnce) {
+      video.currentTime = 27;
+    }
+  });
+
+  video.addEventListener("play", () => {
+    if (!hasPlayedOnce) {
+      hasPlayedOnce = true;
+      if (Math.abs(video.currentTime - 27) < 0.5) {
+        video.currentTime = 0;
+      }
+    }
+  });
+});
 
     // Riavvia l'animazione delle chips
     const chips = project.querySelectorAll(".chip");
