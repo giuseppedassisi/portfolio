@@ -357,6 +357,11 @@ a {
   color: var(--ink);
   text-align: left;
 }
+/* Descrizione a 2 colonne per tutti i progetti */
+.project-intro-center .project-big-desc {
+  column-count: 2;
+  column-gap: 28px;
+}
 
 .project-info-item {
   display: flex;
@@ -1083,14 +1088,43 @@ summary:focus-visible {
   box-shadow: none !important;
 }
 
-.conv-row-single {
+.conv-hero-row {
   display: flex;
-  justify-content: center;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: clamp(20px, 2.5vw, 32px);
   width: 100%;
+  margin-bottom: 35px;
 }
 
-.conv-row-single .conv-screen {
-  width: calc((100% - (3 * clamp(16px, 2.2vw, 30px))) / 4);
+.conv-gradient-box {
+  width: 54%;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EFE4E3;
+}
+
+.conv-gradient-box .conv-screen {
+  width: 36%;
+}
+
+.conv-gradient-box video {
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.06)) !important;
+}
+
+.conv-hero-caption {
+  margin: 0;
+  flex: 1;
+  max-width: 440px;
+  font-size: clamp(11px, 0.95vw, 13.5px) !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+  letter-spacing: -0.01em !important;
+  text-align: left;
+  color: var(--ink);
 }
 
 .conv-row-4 {

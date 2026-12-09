@@ -371,9 +371,11 @@ const translations = {
     "p1.cap3":
       "Hero banner progettate per introdurre le sezioni Brand Foundations, Communication Assets e Digital Products. Riprendendo il linguaggio visivo della homepage, ciascuna composizione valorizza gli elementi del brand e anticipa i contenuti della rispettiva sezione.",
 
-    // Progetto 2: Generali conversational
+        // Progetto 2: Generali conversational
     "p2.desc":
       "Generali Conversational è un progetto di UX/UI design che esplora nuove modalità di interazione con un assistente virtuale attraverso flussi di conversazione simulati, pensati per supportare l’utente in diverse esigenze assicurative. Il design combina un linguaggio visivo contemporaneo, caratterizzato da gradienti e dal trend del liquid glass, con l’identità visiva di Generali. I componenti esistenti della design library sono stati reinterpretati e adattati, mantenendo coerenza con il brand attraverso l’utilizzo della palette cromatica, delle icone e delle illustrazioni ufficiali. Particolare attenzione è stata dedicata all’accessibilità, considerando dimensioni e leggibilità dei testi, contrasto cromatico e chiarezza degli elementi dell’interfaccia, per garantire un’esperienza intuitiva e inclusiva.",
+    "p2.cap1":
+      "Interfaccia di benvenuto del Generali Assistant, progettata per introdurre l’esperienza conversazionale e facilitare l’accesso alle principali funzionalità del servizio. Lo sfondo animato, caratterizzato da un gradiente nelle tonalità del rosso Generali, richiama l’identità visiva del brand e conferisce dinamicità all’interfaccia.",
 
     // Progetto 3: Roombird
     "p3.desc":
@@ -463,9 +465,11 @@ const translations = {
     "p1.cap3":
       "Hero banners designed to introduce the Brand Foundations, Communication Assets, and Digital Products sections. Echoing the visual language of the homepage, each composition highlights the brand elements and previews the content of its respective section.",
 
-    // Project 2: Generali conversational
+        // Project 2: Generali conversational
     "p2.desc":
       "Generali Conversational is a UX/UI design project that explores new ways of interacting with a virtual assistant through simulated conversation flows, designed to support users with various insurance needs. The design combines a contemporary visual language, characterized by gradients and the liquid glass trend, with Generali’s brand identity. Existing components from the design library were reinterpreted and adapted, maintaining brand consistency through the use of the official color palette, icons, and illustrations. Particular attention was paid to accessibility, taking into account text size and legibility, color contrast, and interface clarity to ensure an intuitive and inclusive experience.",
+    "p2.cap1":
+      "Welcome interface of the Generali Assistant, designed to introduce the conversational experience and facilitate access to the service’s main features. The animated background, featuring a gradient in shades of Generali red, echoes the brand’s visual identity and brings dynamism to the interface.",
 
     // Project 3: Roombird
     "p3.desc":
@@ -585,7 +589,8 @@ function bindTranslationTargets() {
   bind(".p-1 .gallery-generali .side-caption", "p1.cap2", 1);
   bind(".p-1 .gallery-generali .side-caption", "p1.cap3", 2);
 
-  bind(".p-2 .project-intro-center .project-big-desc", "p2.desc");
+    bind(".p-2 .project-intro-center .project-big-desc", "p2.desc");
+  bind(".p-2 .conv-hero-caption", "p2.cap1");
 
   bind(".p-3 .project-intro-center .project-big-desc", "p3.desc");
   bind(".p-3 .gallery-roombird .side-caption", "p3.cap1", 0);
