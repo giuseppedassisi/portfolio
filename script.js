@@ -181,6 +181,136 @@ window.addEventListener("load", () => {
 });
 
 // ==========================================
+// INTERAZIONE TAP PER TAROCCHI SU MOBILE / TOUCH
+// ==========================================
+function setupTarocchiMobileTap() {
+  const container = document.querySelector(".tarocchi-interactive-container");
+  if (!container) return;
+
+  const baseImg = container.querySelector(".tarocchi-base-img");
+  const hotspots = Array.from(container.querySelectorAll(".tarocchi-hotspot"));
+  const hoverImgs = Array.from(container.querySelectorAll(".tarocchi-hover-img"));
+  const projectP7 = container.closest(".project.p-7");
+
+  const isTouchOrMobile = () =>
+    window.innerWidth <= 900 ||
+    window.matchMedia("(hover: none), (pointer: coarse)").matches;
+
+  let activeHotspot = null;
+
+  const closeTarocchiOverlay = () => {
+    activeHotspot = null;
+    hoverImgs.forEach((img) => {
+      img.classList.remove("is-active");
+      img.style.removeProperty("display");
+      img.style.removeProperty("visibility");
+      img.style.removeProperty("opacity");
+      img.style.removeProperty("pointer-events");
+      img.style.removeProperty("z-index");
+      img.style.removeProperty("transform");
+    });
+    hotspots.forEach((spot) => {
+      spot.style.opacity = "";
+    });
+    if (baseImg) {
+      baseImg.style.removeProperty("opacity");
+    }
+  };
+
+  hotspots.forEach((spot, spotIndex) => {
+    spot.setAttribute("role", "button");
+    spot.setAttribute("tabindex", "0");
+
+    spot.addEventListener("click", (e) => {
+      if (!isTouchOrMobile()) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (activeHotspot === spot) {
+        closeTarocchiOverlay();
+        return;
+      }
+
+      const matchClass = Array.from(spot.classList).find((cls) =>
+        /^hotspot-\d+$/.test(cls)
+      );
+      const idx = matchClass ? matchClass.replace("hotspot-", "") : null;
+      const targetImg =
+        (idx && container.querySelector(`.hover-${idx}`)) ||
+        hoverImgs[spotIndex] ||
+        null;
+
+      if (!targetImg) return;
+
+      closeTarocchiOverlay();
+      activeHotspot = spot;
+      targetImg.classList.add("is-active");
+      targetImg.style.setProperty("display", "block", "important");
+      targetImg.style.setProperty("visibility", "visible", "important");
+      targetImg.style.setProperty("opacity", "1", "important");
+      targetImg.style.setProperty("pointer-events", "auto", "important");
+      targetImg.style.setProperty("z-index", "30", "important");
+      targetImg.style.setProperty("transform", "translate(-50%, -50%)", "important");
+
+      hotspots.forEach((other) => {
+        other.style.opacity = other === spot ? "0" : "0.25";
+      });
+      if (baseImg) {
+        baseImg.style.setProperty("opacity", "0.35", "important");
+      }
+    });
+  });
+
+  // Toccando direttamente la GIF aperta la si chiude
+  hoverImgs.forEach((img) => {
+    img.addEventListener("click", (e) => {
+      if (!isTouchOrMobile() || !img.classList.contains("is-active")) return;
+      e.preventDefault();
+      e.stopPropagation();
+      closeTarocchiOverlay();
+    });
+  });
+
+  // Toccando fuori dai pallini o dalla GIF si chiude l'anteprima attiva
+  document.addEventListener("click", (e) => {
+    if (!activeHotspot) return;
+    if (
+      !e.target.closest(".tarocchi-hotspot") &&
+      !e.target.closest(".tarocchi-hover-img.is-active")
+    ) {
+      closeTarocchiOverlay();
+    }
+  });
+
+    // Precarica e decodifica le GIF appena si apre p-7; chiude l'overlay quando si richiude
+  if (projectP7) {
+    projectP7.addEventListener("toggle", () => {
+      if (projectP7.open) {
+        hoverImgs.forEach((img) => {
+          img.loading = "eager";
+          img.decoding = "sync";
+          if (typeof img.decode === "function") {
+            img.decode().catch(() => {});
+          }
+        });
+      } else {
+        closeTarocchiOverlay();
+      }
+    });
+  }
+
+  // Se si passa da viewport mobile a desktop, ripulisce gli stili inline
+  window.addEventListener("resize", () => {
+    if (!isTouchOrMobile() && activeHotspot) {
+      closeTarocchiOverlay();
+    }
+  });
+}
+
+setupTarocchiMobileTap();
+
+
+// ==========================================
 // CURSORE PERSONALIZZATO (100% GPU ACCELERATED)
 // ==========================================
 if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
@@ -369,7 +499,7 @@ setupNdaOverlays();
 // ==========================================
 const translations = {
   it: {
-    "nav.contact": "CONTATTI ↗",
+        "nav.contact": "CONTATTI ↗\uFE0E",
     "nav.backHome": "← TORNA ALLA HOME",
     "nav.backTop": "TORNA SU ↑",
     "intro.eyebrow": "PROGETTI SELEZIONATI",
@@ -463,7 +593,7 @@ const translations = {
   },
 
   en: {
-    "nav.contact": "CONTACT ↗",
+        "nav.contact": "CONTACT ↗\uFE0E",
     "nav.backHome": "← BACK TO HOME",
     "nav.backTop": "BACK TO TOP ↑",
     "intro.eyebrow": "SELECTED PROJECTS",
@@ -844,7 +974,7 @@ function runEditorialGridIntro() {
 
   document.body.appendChild(svg);
 
-  // Ricalcola le coordinate esatte in base alle dimensioni correnti (anche in full screen)
+  // Ricalcola le coordinate esatte in base alle dimensioni correnti (desktop e mobile)
   const updateGridGeometry = () => {
     const svgRect = svg.getBoundingClientRect();
     const vw = svgRect.width || document.documentElement.clientWidth;
@@ -853,8 +983,8 @@ function runEditorialGridIntro() {
 
     svg.setAttribute("viewBox", `0 0 ${vw} ${vh}`);
 
-    // Ricava i margini orizzontali reali della gabbia
-    let leftX = vw * 0.05;
+    // Ricava i margini orizzontali reali della gabbia (5% desktop, 4% mobile)
+    let leftX = vw * (window.innerWidth <= 900 ? 0.04 : 0.05);
     let rightX = vw - leftX;
     if (projectIndexEl) {
       const idxRect = projectIndexEl.getBoundingClientRect();
@@ -867,6 +997,14 @@ function runEditorialGridIntro() {
       } else if (padL > 1) {
         leftX = padL;
         rightX = vw - padR;
+      } else if (indexLabelEl) {
+        const labelStyle = getComputedStyle(indexLabelEl);
+        const labelPadL = parseFloat(labelStyle.paddingLeft) || 0;
+        const labelPadR = parseFloat(labelStyle.paddingRight) || 0;
+        if (labelPadL > 1) {
+          leftX = labelPadL;
+          rightX = vw - labelPadR;
+        }
       }
     }
 
@@ -934,7 +1072,7 @@ function runEditorialGridIntro() {
 
   updateGridGeometry();
 
-  // Aggiornamento fluido durante transizioni full screen, resize e caricamento font
+  // Aggiornamento fluido durante transizioni full screen, resize, rotazione e caricamento font
   let resizeRaf = null;
   const scheduleGeometryUpdate = () => {
     if (resizeRaf) cancelAnimationFrame(resizeRaf);
@@ -945,6 +1083,7 @@ function runEditorialGridIntro() {
   };
 
   window.addEventListener("resize", scheduleGeometryUpdate);
+  window.addEventListener("orientationchange", scheduleGeometryUpdate);
   document.addEventListener("fullscreenchange", scheduleGeometryUpdate);
   document.addEventListener("webkitfullscreenchange", scheduleGeometryUpdate);
 
@@ -1016,6 +1155,7 @@ function runEditorialGridIntro() {
   setTimeout(() => {
     if (resizeRaf) cancelAnimationFrame(resizeRaf);
     window.removeEventListener("resize", scheduleGeometryUpdate);
+    window.removeEventListener("orientationchange", scheduleGeometryUpdate);
     document.removeEventListener("fullscreenchange", scheduleGeometryUpdate);
     document.removeEventListener("webkitfullscreenchange", scheduleGeometryUpdate);
     if (resizeObserver) resizeObserver.disconnect();
@@ -1029,4 +1169,3 @@ function runEditorialGridIntro() {
 }
 
 runEditorialGridIntro();
-
