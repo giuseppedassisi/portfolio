@@ -37,12 +37,22 @@
   </script>
   <script src="script.js" defer></script>
   <script data-goatcounter="https://giuseppedassisi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <style>
+    /* Header e footer: stesse dimensioni su Home e Contatti */
+    body .site-header .header-controls,
+    body .site-header .header-controls * { font-size: 11px !important; }
+    body footer .footer-bottom,
+    body footer .footer-bottom * { font-size: 12px !important; }
+    @media (max-width: 400px) {
+      body .site-header .header-controls { gap: 10px !important; letter-spacing: 0.02em !important; }
+    }
+  </style>
 </head>
 
 <body>
   <header class="site-header">
     <a class="wordmark" href="#top">PORTFOLIO</a>
-    <div class="header-controls" style="grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 20px; font-size: 10px; letter-spacing: 0.06em;">
+    <div class="header-controls" style="grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 20px; font-size: 11px; white-space: nowrap; letter-spacing: 0.06em;">
       <span class="lang-switch" role="button" tabindex="0" aria-label="Switch language" style="cursor: pointer;"><span class="lang-opt is-active" data-lang="it">IT</span> / <span class="lang-opt" data-lang="en">EN</span></span>
       <span class="theme-toggle" style="cursor: pointer; text-transform: uppercase;">TEMA: CHIARO</span>
       <a href="contact.html" data-i18n="nav.contact" style="text-decoration: underline; text-underline-offset: 3px;">CONTATTI ↗&#xFE0E;</a>
