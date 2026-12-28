@@ -37,6 +37,17 @@
       .about-photo { width: 160px; }
       .about-button { width: 100%; justify-content: center; }
     }
+
+    /* Header su mobile: stessa dimensione della Home */
+    body .site-header .header-controls,
+    body .site-header .header-controls * { font-size: 11px !important; }
+    @media (max-width: 400px) {
+      body .site-header .header-controls { gap: 10px !important; letter-spacing: 0.02em !important; }
+    }
+    @media (max-width: 760px) {
+      body .contact-controls .header-contact { font-size: 0 !important; }
+      body .contact-controls .header-contact::before { font-size: 11px !important; }
+    }
   </style>
   <script>
     if (localStorage.getItem("portfolio-theme") === "dark") {
